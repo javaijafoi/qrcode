@@ -1,0 +1,23 @@
+# Pico QR — gerador de QR Code (PICO-32)
+
+Gerador de QR Code de um arquivo só, 100% no navegador. No ar em **https://qrcode.javaijafoi.dev**.
+
+## O que gera
+Pix (BR Code com CRC16, valor opcional), WhatsApp (wa.me com mensagem), Empresa (vCard), Link, Wi-Fi, E-mail, SMS, Telefone, Local (endereço ou coordenadas), Evento (iCalendar), Redes sociais e Texto.
+
+## Recursos
+- Download em **PNG** (512 a 4096 px, módulos em escala inteira) e **SVG** vetorial.
+- **Cartaz A4** com título, subtítulo, QR grande e 6 temas; baixa em PNG ou imprime.
+- Cores da paleta **PICO-32** (32 cores criadas para a família Pico), fundo transparente, correção de erro L/M/Q/H, margem, aviso de contraste.
+- Texto e traços nítidos em qualquer escala do Windows (`devicePixelRatio` inteiro).
+- Sem servidor e sem cadastro; os últimos dados ficam no `localStorage`.
+
+## Arquivos
+- `index.html`: interface e estilo.
+- `app.js`: formulários, QR, PNG/SVG e cartaz.
+- `payload.js`: monta o texto de cada tipo (sem DOM), incluindo o Pix.
+- `qrcode.js`: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+- `test/payload.test.js`: `node test/payload.test.js`.
+
+## Mais do Peter
+Veja o [portfólio](https://javaijafoi.dev).

@@ -1,0 +1,15 @@
+# Pico QR
+
+> Gerador de QR Code gratuito que roda no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização, evento e redes sociais. Baixa em PNG ou SVG e monta cartaz A4 para imprimir. Feito por Peter (@javaijafoi), São Paulo, Brasil.
+
+Nada é enviado a servidor. Os QR Codes são estáticos (não expiram). O Pix é um BR Code estático com CRC16; o site não processa pagamentos.
+
+## Como usar
+- [Pico QR](https://qrcode.javaijafoi.dev/): escolha o tipo, preencha os dados, ajuste cores e baixe o PNG/SVG ou o cartaz.
+
+## Tipos
+- Pix, WhatsApp, Link, Empresa (vCard), Wi-Fi, E-mail, SMS, Telefone, Local, Evento, Redes e Texto.
+
+## Links
+- [Código](https://github.com/javaijafoi/qrcode): HTML e JavaScript puro, sem build.
+- [Portfólio do autor](https://javaijafoi.dev): outros projetos.

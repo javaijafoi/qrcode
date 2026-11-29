@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel=stylesheet>
+<body style="margin:0;width:1200px;height:630px;background:#0b0d1f;position:relative;overflow:hidden;font-family:'Press Start 2P'">
+<div style="position:absolute;left:64px;top:90px;width:560px"><div style="font-size:72px;color:#ffc93c;text-shadow:6px 6px 0 #c8344a;line-height:1.3">PICO QR</div>
+<div style="font:40px 'VT323';color:#c3c7e0;margin-top:26px;line-height:1.15">Gerador de QR Code para Pix, WhatsApp, empresa, Wi-Fi e mais. PNG, SVG e cartaz.</div>
+<div style="font-size:16px;color:#ff6fb5;margin-top:30px">PALETA PICO-32</div>
+<div id=p style="display:grid;grid-template-columns:repeat(32,1fr);height:28px;width:560px;border:4px solid #000;margin-top:10px"></div></div>
+<canvas id=c style="position:absolute;right:70px;top:120px;image-rendering:pixelated;border:8px solid #ffc93c;box-shadow:14px 14px 0 #000"></canvas>
+<script src=../qrcode.js></script><script>
+const P=['#0b0d1f','#151833','#22264a','#363b66','#565c8c','#8a90b8','#c3c7e0','#f6f3ec','#3a1020','#7a1f3d','#c8344a','#ff6b57','#ff9a3c','#ffc93c','#fff07a','#0e3b3a','#1f7a5c','#3fbf6e','#9be564','#12577a','#1f8fcc','#4cc9f0','#a4eaff','#3b1f6b','#6d3fc7','#a56bff','#ff6fb5','#ffb3d9','#5c3a2a','#a86a3d','#e6b98a','#2e4a2a'];
+P.forEach(c=>{const i=document.createElement('i');i.style.background=c;document.getElementById('p').appendChild(i)});
+const q=qrcode(0,'M');q.addData('https://qrcode.javaijafoi.dev','Byte');q.make();const n=q.getModuleCount(),cell=11,qz=2,t=(n+2*qz)*cell;
+const c=document.getElementById('c');c.width=c.height=t;const x=c.getContext('2d');x.fillStyle='#f6f3ec';x.fillRect(0,0,t,t);x.fillStyle='#0b0d1f';
+for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+qz)*cell,(r+qz)*cell,cell,cell);
+</script>
