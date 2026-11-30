@@ -187,6 +187,10 @@ function buildStatic() {
   $('#dl-png').addEventListener('click', dlPng);
   $('#dl-svg').addEventListener('click', dlSvg);
   $('#copy').addEventListener('click', copyText);
+  $('#wa').addEventListener('click', () => shareImage('qr'));
+  $('#wa-poster').addEventListener('click', () => shareImage('poster'));
+  $('#help-b').addEventListener('click', () => { const h = $('#help'), o = h.hidden; h.hidden = !o; $('#help-b').setAttribute('aria-expanded', String(o)); });
+  $('#reset').addEventListener('click', () => { Object.assign(S, { fg: '#0b0d1f', bg: '#f6f3ec', transp: false, ec: 'M', px: 1024, qz: 4 }); refreshOpts(); save(); draw(); });
   $('#dl-poster').addEventListener('click', dlPoster);
   $('#print').addEventListener('click', printPoster);
   $('#fab').addEventListener('click', () => $('#h-qr').scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -286,7 +290,7 @@ function draw() {
     try { cur = { text: res.text, note: res.note || '', m: matrix(res.text, S.ec) }; }
     catch (e) { err = 'Conteúdo grande demais para um QR Code. Reduza o texto ou use a correção de erro L.'; }
   }
-  const btns = ['#dl-png', '#dl-svg', '#copy', '#dl-poster', '#print'];
+  const btns = ['#dl-png', '#dl-svg', '#copy', '#wa', '#dl-poster', '#print', '#wa-poster'];
   btns.forEach(b => $(b).disabled = !cur);
   if (!cur) {
     stage.innerHTML = hasInput && err ? '<div class="err">' + esc(err.toUpperCase()) + '</div>' : '<div class="empty">PREENCHA OS DADOS<br>PARA VER O QR</div>';
@@ -358,6 +362,35 @@ async function copyText() {
   const b = $('#copy');
   try { await navigator.clipboard.writeText(cur.text); flash(b, 'COPIADO!'); }
   catch (e) { const ta = mk('textarea'); ta.value = cur.text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); flash(b, 'COPIADO!'); } catch (x) { flash(b, 'ERRO'); } ta.remove(); }
+}
+
+/* ---------- enviar a imagem (compartilhamento do aparelho / WhatsApp) ---------- */
+function qrBlob() {
+  return new Promise(res => {
+    const total = cur.m.n + 2 * S.qz, cell = Math.max(1, Math.ceil(Math.max(S.px, 1024) / total)), px = cell * total;
+    const cv = mk('canvas'); cv.width = px; cv.height = px;
+    paint(cv.getContext('2d'), cur.m, cell, S.qz, S.fg, S.transp ? '#ffffff' : S.bg);
+    cv.toBlob(res, 'image/png');
+  });
+}
+async function shareImage(kind) {
+  if (!cur) return;
+  const btn = kind === 'poster' ? $('#wa-poster') : $('#wa');
+  const blob = kind === 'poster' ? await new Promise(r => $('#poster').toBlob(r, 'image/png')) : await qrBlob();
+  const name = (kind === 'poster' ? 'cartaz-' : 'qrcode-') + S.type + '.png';
+  const file = new File([blob], name, { type: 'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: kind === 'poster' ? 'Cartaz com QR Code' : 'QR Code' });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  /* sem compartilhamento de arquivo (PC): copia a imagem e abre o WhatsApp Web para colar */
+  let copied = false;
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch (e) {}
+  if (!copied) saveBlob(blob, name);
+  window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+  flash(btn, copied ? 'COPIADA! COLE NA CONVERSA' : 'BAIXADA! ANEXE NA CONVERSA');
 }
 
 /* ---------- cartaz ---------- */
