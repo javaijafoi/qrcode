@@ -8,11 +8,9 @@ function setScale() {
   const d = window.devicePixelRatio || 1, r = document.documentElement.style;
   const snap8 = css => Math.max(1, Math.round(css * d / 8)) * 8 / d;
   r.setProperty('--u', Math.max(1, Math.round(d)) / d + 'px');
-  r.setProperty('--fv', Math.round(22 * d) / d + 'px');
   r.setProperty('--p-h1', snap8(24) + 'px');
-  r.setProperty('--p-t', snap8(15) + 'px');
-  r.setProperty('--p-b', snap8(14) + 'px');
-  r.setProperty('--p-s', snap8(10) + 'px');
+  r.setProperty('--p-t', snap8(16) + 'px');
+  r.setProperty('--p-b', snap8(16) + 'px');
   r.setProperty('--ic', snap8(32) + 'px');
   if (typeof draw === 'function') draw();
 }
@@ -406,7 +404,7 @@ async function drawPoster() {
   if (posterBusy) { posterAgain = true; return; }
   posterBusy = true;
   try {
-    try { await Promise.all([document.fonts.load("40px 'Press Start 2P'"), document.fonts.load("40px 'VT323'")]); } catch (e) {}
+    try { await Promise.all([document.fonts.load("40px 'Press Start 2P'"), document.fonts.load("40px 'Atkinson Hyperlegible Next'")]); } catch (e) {}
     const cv = $('#poster'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height, s = W / 62;
     const th = THEMES[S.theme] || THEMES[0];
     ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
@@ -426,7 +424,7 @@ async function drawPoster() {
     lines.forEach(l => { y += fs * 1.2; ctx.fillStyle = th.sh; ctx.fillText(l, W / 2 + fs * 0.1, y + fs * 0.1); ctx.fillStyle = th.ac === th.bg ? th.fg : th.fg; ctx.fillText(l, W / 2, y); y += fs * 0.3; });
     y += s * 1.2;
     /* subtítulo */
-    if (sub) { ctx.font = 3.4 * s + "px 'VT323', monospace"; ctx.fillStyle = th.mut; wrapLines(ctx, sub, W - 10 * s).slice(0, 2).forEach(l => { y += 3 * s; ctx.fillText(l, W / 2, y); }); y += s * 1.5; }
+    if (sub) { ctx.font = 3.2 * s + "px 'Atkinson Hyperlegible Next', sans-serif"; ctx.fillStyle = th.mut; wrapLines(ctx, sub, W - 10 * s).slice(0, 2).forEach(l => { y += 3 * s; ctx.fillText(l, W / 2, y); }); y += s * 1.5; }
     /* QR */
     if (cur) {
       const total = cur.m.n + 2 * Math.max(S.qz, 2), qz = Math.max(S.qz, 2);
@@ -445,7 +443,7 @@ async function drawPoster() {
     /* rodapé */
     ctx.fillStyle = th.fg; ctx.font = 1.5 * s + "px 'Press Start 2P', monospace";
     if (foot) { let ff = 1.5 * s; while (ff > 0.8 * s) { ctx.font = ff + "px 'Press Start 2P', monospace"; if (ctx.measureText(noacc(foot)).width <= W - 10 * s) break; ff -= 0.1 * s; } ctx.fillText(noacc(foot), W / 2, H - 6.5 * s); }
-    ctx.fillStyle = th.mut; ctx.font = 3 * s + "px 'VT323', monospace"; ctx.fillText('feito em qrcode.javaijafoi.dev', W / 2, H - 3.4 * s);
+    ctx.fillStyle = th.mut; ctx.font = 2.8 * s + "px 'Atkinson Hyperlegible Next', sans-serif"; ctx.fillText('feito em qrcode.javaijafoi.dev', W / 2, H - 3.4 * s);
   } finally { posterBusy = false; if (posterAgain) { posterAgain = false; drawPoster(); } }
 }
 function dlPoster() { if (!cur) return; $('#poster').toBlob(b => { saveBlob(b, 'cartaz-' + S.type + '.png'); flash($('#dl-poster'), 'CARTAZ OK'); }); }

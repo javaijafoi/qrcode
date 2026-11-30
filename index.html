@@ -24,30 +24,35 @@
 <meta name="twitter:image" content="https://qrcode.javaijafoi.dev/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b0d1f'/%3E%3Cpath fill='%23ffc93c' d='M1 1h3v3H1zM5 1h2v1H5zM1 5h1v2H1zM3 5h2v1H3zM6 4h1v3H6z'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://qrcode.javaijafoi.dev/#app","name":"Pico QR","alternateName":"QR.p32","url":"https://qrcode.javaijafoi.dev/","description":"Gerador de QR Code gratuito que roda no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização, evento e perfil de rede social. Baixa em PNG ou SVG e monta cartaz para imprimir.","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Peter","url":"https://javaijafoi.dev","sameAs":["https://github.com/javaijafoi"]},"codeRepository":"https://github.com/javaijafoi/qrcode","image":"https://qrcode.javaijafoi.dev/og.png","featureList":["QR Code de Pix estático (BR Code com CRC16) com valor opcional","QR Code de WhatsApp com mensagem pronta","Cartão de contato de empresa em vCard","Wi-Fi, link, e-mail, SMS, telefone, localização e evento de calendário","Download em PNG (até 4096 px) e SVG vetorial","Cartaz A4 para imprimir com título e instrução","Cores da paleta Pico-32 e aviso de contraste","100% no navegador, sem cadastro e sem enviar dados"]},{"@type":"WebSite","@id":"https://qrcode.javaijafoi.dev/#site","url":"https://qrcode.javaijafoi.dev/","name":"Pico QR","inLanguage":"pt-BR"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como gerar um QR Code de Pix?","acceptedAnswer":{"@type":"Answer","text":"Escolha Pix, informe a chave (CPF, CNPJ, e-mail, celular ou chave aleatória), o nome de quem recebe e, se quiser, o valor. O Pico QR monta o BR Code estático com CRC16 e você baixa o QR em PNG ou SVG."}},{"@type":"Question","name":"Como fazer um QR Code de WhatsApp com mensagem pronta?","acceptedAnswer":{"@type":"Answer","text":"Escolha WhatsApp, digite o número com DDD e a mensagem. O QR abre a conversa já com o texto preenchido, usando o link wa.me."}},{"@type":"Question","name":"Os dados são enviados para algum servidor?","acceptedAnswer":{"@type":"Answer","text":"Não. O QR Code é gerado no seu navegador. O que você digita fica só no aparelho."}},{"@type":"Question","name":"O QR Code expira?","acceptedAnswer":{"@type":"Answer","text":"Não. É um QR estático: o conteúdo fica gravado na própria imagem, sem depender de nenhum serviço, então funciona para sempre."}}]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/ps2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Press Start 2P';src:url(fonts/ps2p.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-weight:400;src:url(fonts/atkinson-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-weight:700;src:url(fonts/atkinson-700.woff2) format('woff2');font-display:swap}
+:root{--txt:'Atkinson Hyperlegible Next','Segoe UI',system-ui,-apple-system,sans-serif}
+
 /* PICO-32: 32 cores em 8 rampas (neutros, vinho/vermelho/laranja/amarelo, verdes, azuis, roxos/rosas, terras) */
 :root{
 --c0:#0b0d1f;--c1:#151833;--c2:#22264a;--c3:#363b66;--c4:#565c8c;--c5:#8a90b8;--c6:#c3c7e0;--c7:#f6f3ec;
 --c8:#3a1020;--c9:#7a1f3d;--c10:#c8344a;--c11:#ff6b57;--c12:#ff9a3c;--c13:#ffc93c;--c14:#fff07a;--c15:#0e3b3a;
 --c16:#1f7a5c;--c17:#3fbf6e;--c18:#9be564;--c19:#12577a;--c20:#1f8fcc;--c21:#4cc9f0;--c22:#a4eaff;--c23:#3b1f6b;
 --c24:#6d3fc7;--c25:#a56bff;--c26:#ff6fb5;--c27:#ffb3d9;--c28:#5c3a2a;--c29:#a86a3d;--c30:#e6b98a;--c31:#2e4a2a;
---u:1px;--fv:22px;--p-h1:24px;--p-t:16px;--p-b:16px;--p-s:8px;--ic:32px}
+--u:1px;--fv:18px;--p-h1:24px;--p-t:16px;--p-b:16px;--ic:32px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--c0);color:var(--c7);font:var(--fv)/1.2 'VT323',monospace;padding:max(16px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
+body{margin:0;background:var(--c0);color:var(--c7);font:18px/1.4 var(--txt);padding:max(16px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
 background-image:linear-gradient(45deg,var(--c1) 25%,transparent 25%,transparent 75%,var(--c1) 75%),linear-gradient(45deg,var(--c1) 25%,transparent 25%,transparent 75%,var(--c1) 75%);background-size:calc(var(--u)*16) calc(var(--u)*16);background-position:0 0,calc(var(--u)*8) calc(var(--u)*8);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,13,31,.35),var(--c0) 88%);z-index:-1;pointer-events:none}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:var(--c21)}a:hover{color:var(--c22)}
 header{padding:8px 0 18px}
 h1{font:var(--p-h1)/1.4 'Press Start 2P',monospace;color:var(--c13);margin:6px 0 4px;text-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 var(--c10)}
-h1 small{font-size:var(--p-s);color:var(--c26);text-shadow:none;margin-left:6px;vertical-align:middle}
+h1 small{font:700 15px var(--txt);color:var(--c26);text-shadow:none;margin-left:6px;vertical-align:middle}
 .tag{margin:0 0 12px;color:var(--c6);max-width:62ch}
 .pal{display:grid;grid-template-columns:repeat(32,1fr);height:calc(var(--u)*12);border:calc(var(--u)*2) solid #000;max-width:560px}
 .pal i{display:block}
-.pal-l{font:var(--p-s)/1.6 'Press Start 2P',monospace;color:var(--c5);margin:6px 0 0}
+.pal-l{font:700 15px/1.6 var(--txt);color:var(--c5);margin:6px 0 0}
 .grid{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
 @media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 440px}.side{position:sticky;top:16px}}
 .card{background:var(--c1);border:calc(var(--u)*3) solid var(--c3);box-shadow:calc(var(--u)*5) calc(var(--u)*5) 0 #05060f;padding:16px;margin-bottom:18px}
@@ -55,35 +60,35 @@ h2{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--c13);margin:0 0 12
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media (min-width:560px){.types{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1180px){.types{grid-template-columns:repeat(6,1fr)}}
-.t{font:var(--p-s)/1.5 'Press Start 2P',monospace;background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35);padding:12px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;touch-action:manipulation}
+.t{font:700 15px/1.5 var(--txt);background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35);padding:12px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;touch-action:manipulation}
 .t svg{width:var(--ic);height:var(--ic);fill:currentColor;shape-rendering:crispEdges}
 .t:hover{background:var(--c3);color:var(--c7)}
 .t[aria-pressed=true]{background:var(--c24);border-color:var(--c13);color:var(--c14);box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),0 0 0 calc(var(--u)*2) #000}
 .t:focus-visible,.btn:focus-visible,.sw:focus-visible,.seg button:focus-visible{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*2)}
 .desc{color:var(--c6);margin:0 0 12px}
 .fld{margin:0 0 12px}
-label,.lab{display:block;font:var(--p-s)/1.6 'Press Start 2P',monospace;color:var(--c6);margin:0 0 6px}
-input[type=text],input[type=tel],input[type=email],input[type=url],input[type=datetime-local],input[type=date],textarea,select{width:100%;font:var(--fv)/1.2 'VT323',monospace;background:var(--c0);color:var(--c7);border:calc(var(--u)*2) solid var(--c4);padding:10px 10px;min-height:46px;border-radius:0;box-shadow:inset calc(var(--u)*2) calc(var(--u)*2) 0 rgba(0,0,0,.5)}
+label,.lab{display:block;font:700 15px/1.6 var(--txt);color:var(--c6);margin:0 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=datetime-local],input[type=date],textarea,select{width:100%;font:18px/1.4 var(--txt);background:var(--c0);color:var(--c7);border:calc(var(--u)*2) solid var(--c4);padding:10px 10px;min-height:46px;border-radius:0;box-shadow:inset calc(var(--u)*2) calc(var(--u)*2) 0 rgba(0,0,0,.5)}
 textarea{min-height:92px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:calc(var(--u)*3) solid var(--c21);outline-offset:0;border-color:var(--c21)}
 input::placeholder,textarea::placeholder{color:var(--c4)}
 .help{color:var(--c5);margin:4px 0 0}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;margin:0}
 .chk input{width:calc(var(--u)*24);height:calc(var(--u)*24);accent-color:var(--c13);margin:0}
-.chk span{font:var(--fv)/1.2 'VT323',monospace;color:var(--c7)}
+.chk span{font:18px/1.4 var(--txt);color:var(--c7)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:420px){.row2{grid-template-columns:1fr}}
-.btn{font:var(--p-b)/1.4 'Press Start 2P',monospace;border:calc(var(--u)*3) solid #000;box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),inset calc(var(--u)*3) calc(var(--u)*3) 0 rgba(255,255,255,.28),calc(var(--u)*4) calc(var(--u)*4) 0 #000;padding:14px 12px;background:var(--c11);color:#000;cursor:pointer;touch-action:manipulation;min-height:48px}
+.btn{font:700 17px/1.3 var(--txt);letter-spacing:.03em;text-transform:uppercase;border:calc(var(--u)*3) solid #000;box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),inset calc(var(--u)*3) calc(var(--u)*3) 0 rgba(255,255,255,.28),calc(var(--u)*4) calc(var(--u)*4) 0 #000;padding:14px 12px;background:var(--c11);color:#000;cursor:pointer;touch-action:manipulation;min-height:48px}
 .btn:active{transform:translate(calc(var(--u)*2),calc(var(--u)*2));box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),calc(var(--u)*2) calc(var(--u)*2) 0 #000}
 .btn.b2{background:var(--c21)}.btn.b3{background:var(--c18)}.btn.b4{background:var(--c13)}
-.btn.sm{font-size:var(--p-s);padding:12px 10px;min-height:46px}
+.btn.sm{font:700 15px/1.4 var(--txt);padding:12px 10px;min-height:46px}
 .btn[disabled]{background:var(--c3);color:var(--c5);cursor:not-allowed;box-shadow:calc(var(--u)*4) calc(var(--u)*4) 0 #000}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .btns .full{grid-column:1/-1}
 .stage{display:flex;justify-content:center;background:repeating-conic-gradient(var(--c2) 0 25%,var(--c1) 0 50%) 0 0/calc(var(--u)*16) calc(var(--u)*16);border:calc(var(--u)*3) solid #000;padding:14px;min-height:200px;align-items:center}
 .stage canvas{display:block;image-rendering:pixelated;max-width:100%}
-.empty{font:var(--p-s)/1.8 'Press Start 2P',monospace;color:var(--c5);text-align:center;padding:30px 10px}
-.err{font:var(--p-s)/1.8 'Press Start 2P',monospace;color:var(--c27);text-align:center;padding:30px 10px}
+.empty{font:700 15px/1.8 var(--txt);color:var(--c5);text-align:center;padding:30px 10px}
+.err{font:700 15px/1.8 var(--txt);color:var(--c27);text-align:center;padding:30px 10px}
 .note{color:var(--c18);margin:10px 0 0;min-height:1.2em;word-break:break-word}
 .warn{color:var(--c14);margin:6px 0 0}
 .opt{margin:14px 0 0}
@@ -92,23 +97,23 @@ input::placeholder,textarea::placeholder{color:var(--c4)}
 @media (max-width:560px){.sws{grid-template-columns:repeat(8,1fr)}.sw{min-height:calc(var(--u)*34)}}
 .sw[aria-pressed=true]{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*1);z-index:1;position:relative}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-.seg button{font:var(--p-s)/1.4 'Press Start 2P',monospace;background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);padding:12px 2px;min-height:46px;cursor:pointer}
+.seg button{font:700 15px/1.4 var(--txt);background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);padding:12px 2px;min-height:46px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--c13);color:#000;border-color:#000}
 .opts2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:420px){.opts2{grid-template-columns:1fr}}
 details{margin:0}
 summary{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--c13);cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"▶";font-size:var(--p-s);color:var(--c26)}
+summary::before{content:"▶";font-size:12px;color:var(--c26)}
 details[open]>summary::before{content:"▼"}
 .pwrap{display:flex;justify-content:center;margin:12px 0}
 .pwrap canvas{display:block;width:100%;max-width:300px;height:auto;border:calc(var(--u)*3) solid #000;box-shadow:calc(var(--u)*5) calc(var(--u)*5) 0 #05060f}
 .themes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .th{aspect-ratio:1;border:calc(var(--u)*2) solid #000;padding:0;cursor:pointer;min-height:calc(var(--u)*34)}
 .th[aria-pressed=true]{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*1)}
-.helpbox{margin-top:12px;border:calc(var(--u)*2) dashed var(--c4);padding:12px}.helpbox h3{font:var(--p-s)/1.6 'Press Start 2P',monospace;color:var(--c26);margin:10px 0 4px}.helpbox h3:first-child{margin-top:0}.helpbox p{margin:0;color:var(--c6)}
+.helpbox{margin-top:12px;border:calc(var(--u)*2) dashed var(--c4);padding:12px}.helpbox h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:10px 0 4px}.helpbox h3:first-child{margin-top:0}.helpbox p{margin:0;color:var(--c6)}
 .about p{margin:0 0 10px;color:var(--c6)}
-.about h3{font:var(--p-s)/1.6 'Press Start 2P',monospace;color:var(--c26);margin:14px 0 6px}
+.about h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:14px 0 6px}
 .about ul{margin:0;padding-left:20px;color:var(--c6)}
 footer{color:var(--c5);padding:6px 0}
 .fab{display:none}
