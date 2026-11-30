@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "qrcode-lyart-gamma.vercel.app"
+        }
+      ],
+      "destination": "https://qrcode.javaijafoi.dev/$1",
+      "statusCode": 301
+    }
+  ],
+  "trailingSlash": true
+}

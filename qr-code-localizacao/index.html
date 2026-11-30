@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1230">
+<title>QR Code de localização: abre o mapa no endereço | Pico QR</title>
+<meta name="description" content="Crie um QR Code que abre o mapa num endereço ou em coordenadas. Cole &quot;-23.5505, -46.6333&quot; ou digite o endereço. Grátis, no navegador.">
+<link rel="canonical" href="https://qrcode.javaijafoi.dev/qr-code-localizacao/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Peter (@javaijafoi)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pico QR">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="QR Code de localização: abre o mapa no endereço">
+<meta property="og:description" content="Crie um QR Code que abre o mapa num endereço ou em coordenadas. Cole &quot;-23.5505, -46.6333&quot; ou digite o endereço. Grátis, no navegador.">
+<meta property="og:url" content="https://qrcode.javaijafoi.dev/qr-code-localizacao/">
+<meta property="og:image" content="https://qrcode.javaijafoi.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pico QR: gerador de QR Code em estilo pixel com paleta de 16 cores">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code de localização: abre o mapa no endereço">
+<meta name="twitter:description" content="Crie um QR Code que abre o mapa num endereço ou em coordenadas. Cole &quot;-23.5505, -46.6333&quot; ou digite o endereço. Grátis, no navegador.">
+<meta name="twitter:image" content="https://qrcode.javaijafoi.dev/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://qrcode.javaijafoi.dev/qr-code-localizacao/#app","name":"QR Code de localização: abre o mapa no endereço","alternateName":"QR.p16","url":"https://qrcode.javaijafoi.dev/qr-code-localizacao/","description":"Crie um QR Code que abre o mapa num endereço ou em coordenadas. Cole \"-23.5505, -46.6333\" ou digite o endereço. Grátis, no navegador.","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Peter","url":"https://javaijafoi.dev","sameAs":["https://github.com/javaijafoi"]},"codeRepository":"https://github.com/javaijafoi/qrcode","image":"https://qrcode.javaijafoi.dev/og.png","isPartOf":{"@id":"https://qrcode.javaijafoi.dev/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pico QR","item":"https://qrcode.javaijafoi.dev/"},{"@type":"ListItem","position":2,"name":"QR Code de localização","item":"https://qrcode.javaijafoi.dev/qr-code-localizacao/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O QR de localização expira?","acceptedAnswer":{"@type":"Answer","text":"Não. O QR é estático e não depende de serviço nenhum."}}]}]}</script>
+<link rel="preload" href="fonts/ps2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@font-face{font-family:'Press Start 2P';src:url(fonts/ps2p.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-weight:400;src:url(fonts/atkinson-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible Next';font-weight:700;src:url(fonts/atkinson-700.woff2) format('woff2');font-display:swap}
+:root{--txt:'Atkinson Hyperlegible Next','Segoe UI',system-ui,-apple-system,sans-serif}
+
+/* PICO-16: as 16 cores do Pico Quiz (noite, anil, índigo, azul, céu, papel, branco, areia, lavanda, uva, verde, verde escuro, vermelho, vinho, ouro, laranja) */
+:root{
+--c0:#0e1230;--c1:#1b2152;--c2:#2d3a8c;--c3:#2d3a8c;--c4:#6b6283;--c5:#8ea2ff;--c6:#c9bfa5;--c7:#f4ecd8;
+--c8:#3a2f5b;--c9:#7a1f2e;--c10:#e5484d;--c11:#e5484d;--c12:#ff8a3d;--c13:#ffc233;--c14:#ffc233;--c15:#145c3a;
+--c16:#145c3a;--c17:#2fbf71;--c18:#2fbf71;--c19:#2d3a8c;--c20:#4f6bed;--c21:#8ea2ff;--c22:#8ea2ff;--c23:#3a2f5b;
+--c24:#4f6bed;--c25:#8ea2ff;--c26:#ff8a3d;--c27:#fffaf0;--c28:#3a2f5b;--c29:#ff8a3d;--c30:#c9bfa5;--c31:#145c3a;
+--u:1px;--fv:18px;--p-h1:24px;--p-t:16px;--p-b:16px;--ic:32px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--c0);color:var(--c7);font:18px/1.4 var(--txt);padding:max(16px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));
+background-image:linear-gradient(45deg,var(--c1) 25%,transparent 25%,transparent 75%,var(--c1) 75%),linear-gradient(45deg,var(--c1) 25%,transparent 25%,transparent 75%,var(--c1) 75%);background-size:calc(var(--u)*16) calc(var(--u)*16);background-position:0 0,calc(var(--u)*8) calc(var(--u)*8);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(11,13,31,.35),var(--c0) 88%);z-index:-1;pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--c21)}a:hover{color:var(--c22)}
+header{padding:8px 0 18px}
+h1{font:var(--p-h1)/1.4 'Press Start 2P',monospace;color:var(--c13);margin:6px 0 4px;text-shadow:calc(var(--u)*3) calc(var(--u)*3) 0 var(--c10)}
+h1 small{font:700 15px var(--txt);color:var(--c26);text-shadow:none;margin-left:6px;vertical-align:middle}
+.tag{margin:0 0 12px;color:var(--c6);max-width:62ch}
+.pal{display:grid;grid-template-columns:repeat(16,1fr);height:calc(var(--u)*12);border:calc(var(--u)*2) solid #000;max-width:560px}
+.pal i{display:block}
+.pal-l{font:700 15px/1.6 var(--txt);color:var(--c5);margin:6px 0 0}
+.grid{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 440px}.side{position:sticky;top:16px}}
+.card{background:var(--c1);border:calc(var(--u)*3) solid var(--c3);box-shadow:calc(var(--u)*5) calc(var(--u)*5) 0 #05060f;padding:16px;margin-bottom:18px}
+h2{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--c13);margin:0 0 12px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:560px){.types{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1180px){.types{grid-template-columns:repeat(6,1fr)}}
+.t{font:700 15px/1.5 var(--txt);background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35);padding:12px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;touch-action:manipulation}
+.t svg{width:var(--ic);height:var(--ic);fill:currentColor;shape-rendering:crispEdges}
+.t:hover{background:var(--c3);color:var(--c7)}
+.t[aria-pressed=true]{background:var(--c24);border-color:var(--c13);color:var(--c14);box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),0 0 0 calc(var(--u)*2) #000}
+.t:focus-visible,.btn:focus-visible,.sw:focus-visible,.seg button:focus-visible{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*2)}
+.desc{color:var(--c6);margin:0 0 12px}
+.fld{margin:0 0 12px}
+label,.lab{display:block;font:700 15px/1.6 var(--txt);color:var(--c6);margin:0 0 6px}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=datetime-local],input[type=date],textarea,select{width:100%;font:18px/1.4 var(--txt);background:var(--c0);color:var(--c7);border:calc(var(--u)*2) solid var(--c4);padding:10px 10px;min-height:46px;border-radius:0;box-shadow:inset calc(var(--u)*2) calc(var(--u)*2) 0 rgba(0,0,0,.5)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:calc(var(--u)*3) solid var(--c21);outline-offset:0;border-color:var(--c21)}
+input::placeholder,textarea::placeholder{color:var(--c4)}
+.help{color:var(--c5);margin:4px 0 0}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;margin:0}
+.chk input{width:calc(var(--u)*24);height:calc(var(--u)*24);accent-color:var(--c13);margin:0}
+.chk span{font:18px/1.4 var(--txt);color:var(--c7)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.btn{font:700 17px/1.3 var(--txt);letter-spacing:.03em;text-transform:uppercase;border:calc(var(--u)*3) solid #000;box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),inset calc(var(--u)*3) calc(var(--u)*3) 0 rgba(255,255,255,.28),calc(var(--u)*4) calc(var(--u)*4) 0 #000;padding:14px 12px;background:var(--c11);color:#000;cursor:pointer;touch-action:manipulation;min-height:48px}
+.btn:active{transform:translate(calc(var(--u)*2),calc(var(--u)*2));box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),calc(var(--u)*2) calc(var(--u)*2) 0 #000}
+.btn.b2{background:var(--c21)}.btn.b3{background:var(--c18)}.btn.b4{background:var(--c13)}
+.btn.sm{font:700 15px/1.4 var(--txt);padding:12px 10px;min-height:46px}
+.btn[disabled]{background:var(--c3);color:var(--c5);cursor:not-allowed;box-shadow:calc(var(--u)*4) calc(var(--u)*4) 0 #000}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btns .full{grid-column:1/-1}
+.stage{display:flex;justify-content:center;background:repeating-conic-gradient(var(--c2) 0 25%,var(--c1) 0 50%) 0 0/calc(var(--u)*16) calc(var(--u)*16);border:calc(var(--u)*3) solid #000;padding:14px;min-height:200px;align-items:center}
+.stagew{position:relative}.dice{position:absolute;right:calc(var(--u)*8);top:calc(var(--u)*8);width:calc(var(--ic) + var(--u)*16);height:calc(var(--ic) + var(--u)*16);display:flex;align-items:center;justify-content:center;padding:0;background:var(--c14);color:#000;border:calc(var(--u)*3) solid #000;box-shadow:inset calc(var(--u)*-3) calc(var(--u)*-3) 0 rgba(0,0,0,.35),calc(var(--u)*3) calc(var(--u)*3) 0 #000;cursor:pointer;touch-action:manipulation}.dice svg{width:var(--ic);height:var(--ic);fill:currentColor;shape-rendering:crispEdges}.dice:active{transform:translate(calc(var(--u)*2),calc(var(--u)*2))}.dice:focus-visible{outline:calc(var(--u)*3) solid var(--c6);outline-offset:calc(var(--u)*2)}
+.stage canvas{display:block;image-rendering:pixelated;max-width:100%}
+.empty{font:700 15px/1.8 var(--txt);color:var(--c5);text-align:center;padding:30px 10px}
+.err{font:700 15px/1.8 var(--txt);color:var(--c27);text-align:center;padding:30px 10px}
+.note{color:var(--c18);margin:10px 0 0;min-height:1.2em;word-break:break-word}
+.warn{color:var(--c14);margin:6px 0 0}
+.opt{margin:14px 0 0}
+.sws{display:grid;grid-template-columns:repeat(16,1fr);gap:calc(var(--u)*3)}
+.sw{aspect-ratio:1;border:calc(var(--u)*2) solid #000;padding:0;cursor:pointer;min-width:0;min-height:calc(var(--u)*20)}
+@media (max-width:560px){.sws{grid-template-columns:repeat(8,1fr)}.sw{min-height:calc(var(--u)*34)}}
+.sw[aria-pressed=true]{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*1);z-index:1;position:relative}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{font:700 15px/1.4 var(--txt);background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);padding:12px 2px;min-height:46px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c13);color:#000;border-color:#000}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:420px){.opts2{grid-template-columns:1fr}}
+details{margin:0}
+summary{font:var(--p-t)/1.5 'Press Start 2P',monospace;color:var(--c13);cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:12px;color:var(--c26)}
+details[open]>summary::before{content:"▼"}
+.pwrap{display:flex;justify-content:center;margin:12px 0}
+.pwrap canvas{display:block;width:100%;max-width:300px;height:auto;border:calc(var(--u)*3) solid #000;box-shadow:calc(var(--u)*5) calc(var(--u)*5) 0 #05060f}
+.themes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.th{aspect-ratio:1;border:calc(var(--u)*2) solid #000;padding:0;cursor:pointer;min-height:calc(var(--u)*34)}
+.th[aria-pressed=true]{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*1)}
+.centers{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cb{aspect-ratio:1;min-height:calc(var(--u)*40);display:flex;align-items:center;justify-content:center;background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);padding:0;cursor:pointer;font:var(--p-s)/1.2 'Press Start 2P',monospace}.cb svg{width:calc(var(--ic)*.8);height:calc(var(--ic)*.8);fill:currentColor;shape-rendering:crispEdges}.cb[aria-pressed=true]{background:var(--c13);color:#000;border-color:#000}.cb:focus-visible{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*2)}@media (max-width:420px){.centers{grid-template-columns:repeat(4,1fr)}}
+.chk-s{margin:10px 0 0;font:var(--p-s)/1.7 'Press Start 2P',monospace;color:var(--c5);min-height:1em}.chk-s.ok{color:var(--c17)}.chk-s.bad{color:var(--c12)}
+.combo{position:relative}.combo ul{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--c0);border:calc(var(--u)*2) solid var(--c21);max-height:320px;overflow:auto}.combo li{padding:12px 10px;cursor:pointer;min-height:44px}.combo li[aria-selected=true],.combo li:hover{background:var(--c2);color:var(--c14)}
+.helpbox{margin-top:12px;border:calc(var(--u)*2) dashed var(--c4);padding:12px}.helpbox h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:10px 0 4px}.helpbox h3:first-child{margin-top:0}.helpbox p{margin:0;color:var(--c6)}
+.about p{margin:0 0 10px;color:var(--c6)}
+.about h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:14px 0 6px}
+.about ul{margin:0;padding-left:20px;color:var(--c6)}
+footer{color:var(--c5);padding:6px 0}
+.fab{display:none}
+@media (max-width:979px){.fab{display:block;position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:5}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#printArea{display:none}
+@media print{@page{size:A4;margin:0}body>*:not(#printArea){display:none!important}body{background:#fff;padding:0}body::before{display:none}#printArea{display:block}#printArea img{display:block;width:210mm;height:297mm}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-t="local">
+<div class="wrap">
+<header>
+  <h1>PICO QR <small>QR.p16</small><span class="sr-only"> · QR Code de localização: abre o mapa no endereço</span></h1>
+  <p class="tag">Gerador de QR Code para Pix, WhatsApp, empresa, Wi-Fi e mais. Baixe em PNG ou SVG ou imprima um cartaz. Tudo no seu navegador: nada do que você digita sai daqui.</p>
+  <div class="pal" id="pal" role="img" aria-label="Paleta Pico-16, 16 cores"></div>
+  <p class="pal-l">PALETA PICO-16</p>
+</header>
+
+<div class="grid">
+<main>
+  <section class="card" aria-labelledby="h-tipo">
+    <h2 id="h-tipo">1. O QUE O QR FAZ?</h2>
+    <div class="types" id="types" role="group" aria-label="Tipo de QR Code"></div>
+  </section>
+  <section class="card" id="form-card" aria-labelledby="h-dados">
+    <h2 id="h-dados">2. DADOS</h2>
+    <p class="desc" id="tdesc"></p>
+    <form id="f" autocomplete="off" novalidate></form>
+  </section>
+  <section class="card about" aria-labelledby="seo-h"><h2 id="seo-h">QR CODE DE LOCALIZAÇÃO</h2>
+<p>Digite um endereço ou cole as coordenadas (por exemplo &quot;-23.5505, -46.6333&quot;). Quem ler o QR abre o mapa no local.</p>
+<p>Bom para eventos, lojas e pontos de encontro. Baixe em PNG ou SVG.</p>
+<h3>PERGUNTAS</h3>
+<ul>
+<li><b>O QR de localização expira?</b> Não. O QR é estático e não depende de serviço nenhum.</li>
+</ul>
+<p>Outros tipos: <a href="/qr-code-pix/">QR Code Pix</a> · <a href="/qr-code-whatsapp/">QR Code WhatsApp</a> · <a href="/qr-code-link/">QR Code de link</a> · <a href="/qr-code-vcard/">QR Code de contato (vCard)</a> · <a href="/qr-code-wifi/">QR Code de Wi-Fi</a> · <a href="/qr-code-email/">QR Code de e-mail</a> · <a href="/qr-code-sms/">QR Code de SMS</a> · <a href="/qr-code-telefone/">QR Code de telefone</a> · <a href="/qr-code-evento/">QR Code de evento</a> · <a href="/qr-code-redes-sociais/">QR Code de redes sociais</a> · <a href="/qr-code-texto/">QR Code de texto</a>.</p></section>
+<section class="card about" aria-labelledby="h-sobre">
+    <h2 id="h-sobre">SOBRE</h2>
+    <p>Pico QR é um gerador de QR Code gratuito que roda inteiro no navegador. Escolha o tipo, preencha os dados e baixe o QR em PNG ou SVG, ou monte um cartaz para imprimir e colar no balcão, na vitrine ou na mesa.</p>
+    <h3>PERGUNTAS</h3>
+    <ul>
+      <li><b>Expira?</b> Não. O QR é estático: o conteúdo fica gravado na imagem e não depende de serviço nenhum.</li>
+      <li><b>Pix?</b> Gera o BR Code estático (com CRC16) para a chave que você informar, com valor opcional. Confira o nome do recebedor no app do banco antes de usar. Este site não processa pagamentos.</li>
+      <li><b>Privacidade?</b> Nada é enviado a servidor. Os últimos dados ficam só no seu aparelho (localStorage).</li>
+      <li><b>Cores?</b> Use fundo claro e QR escuro. O app avisa quando o contraste é baixo ou o QR fica invertido.</li>
+    </ul>
+  </section>
+<nav class="about card" aria-label="Tipos de QR Code"><p><b>Tipos de QR Code:</b> <a href="/qr-code-pix/">QR Code Pix</a> · <a href="/qr-code-whatsapp/">QR Code WhatsApp</a> · <a href="/qr-code-link/">QR Code de link</a> · <a href="/qr-code-vcard/">QR Code de contato (vCard)</a> · <a href="/qr-code-wifi/">QR Code de Wi-Fi</a> · <a href="/qr-code-email/">QR Code de e-mail</a> · <a href="/qr-code-sms/">QR Code de SMS</a> · <a href="/qr-code-telefone/">QR Code de telefone</a> · <a href="/qr-code-localizacao/">QR Code de localização</a> · <a href="/qr-code-evento/">QR Code de evento</a> · <a href="/qr-code-redes-sociais/">QR Code de redes sociais</a> · <a href="/qr-code-texto/">QR Code de texto</a></p></nav>
+</main>
+
+<aside class="side">
+  <section class="card" aria-labelledby="h-qr">
+    <h2 id="h-qr">3. SEU QR</h2>
+    <div class="stagew"><div class="stage" id="stage"><div class="empty">PREENCHA OS DADOS<br>PARA VER O QR</div></div><button class="dice" id="dice" type="button" aria-label="Cores aleatórias" title="Cores aleatórias"></button></div>
+    <p class="note" id="note" aria-live="polite"></p>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <div class="btns">
+      <button class="btn b3" id="dl-png" type="button" disabled>BAIXAR PNG</button>
+      <button class="btn b2" id="dl-svg" type="button" disabled>BAIXAR SVG</button>
+      <button class="btn b4 sm" id="copy" type="button" disabled>COPIAR CONTEÚDO</button>
+      <button class="btn b3 sm" id="wa" type="button" disabled>ENVIAR NO WHATSAPP</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-est">
+    <details id="est">
+      <summary id="h-est">ESTILO</summary>
+      <p class="desc">Deixe o QR mais divertido. Cada escolha é de um toque, e o app testa se o QR ainda lê.</p>
+      <div class="opt" style="margin-top:0"><span class="lab">FORMATO DOS PONTOS</span><div class="seg" id="shape" role="group" aria-label="Formato dos pontos"></div></div>
+      <div class="opt"><span class="lab">OLHOS (OS 3 QUADRADOS DOS CANTOS)</span><div class="seg" id="eyes" role="group" aria-label="Formato dos olhos"></div></div>
+      <div class="opt"><span class="lab">DESENHO NO CENTRO</span><div class="centers" id="center" role="group" aria-label="Desenho no centro"></div><input type="file" id="cfile" accept="image/*" hidden><p class="help">Com desenho no centro o app usa a correção de erro mais alta (H) sozinho. A foto fica só no seu aparelho.</p></div>
+      <p class="chk-s" id="qrcheck" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-cfg">
+    <details id="adv">
+      <summary id="h-cfg">AVANÇADO</summary>
+      <p class="desc">Cores, correção de erro, tamanho e margem. O padrão já funciona bem para a maioria dos casos.</p>
+      <div class="opt" id="city-block" hidden><label for="city-in" class="lab">CIDADE DO PIX</label><div class="combo"><input type="text" id="city-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off" spellcheck="false" placeholder="Digite e escolha: Campinas - SP"><ul id="city-list" role="listbox" hidden></ul></div><p class="help">O padrão do Pix exige uma cidade, mas quase nenhum banco usa. Já vem São Paulo. Escolha na lista para sair no formato certo.</p></div>
+      <div class="opt"><span class="lab">COR DO QR</span><div class="sws" id="sw-fg" role="group" aria-label="Cor do QR"></div></div>
+      <div class="opt"><span class="lab">COR DO FUNDO</span><div class="sws" id="sw-bg" role="group" aria-label="Cor do fundo"></div></div>
+      <div class="opt"><label class="chk"><input type="checkbox" id="transp"><span>Fundo transparente (PNG e SVG)</span></label></div>
+      <div class="opts2 opt">
+        <div><span class="lab">CORREÇÃO DE ERRO</span><div class="seg" id="ec" role="group" aria-label="Correção de erro"></div></div>
+        <div><span class="lab">TAMANHO PNG</span><div class="seg" id="px" role="group" aria-label="Tamanho do PNG"></div></div>
+      </div>
+      <div class="opt"><span class="lab">MARGEM (MÓDULOS)</span><div class="seg" id="qz" role="group" aria-label="Margem"></div></div>
+      <div class="btns">
+        <button class="btn b2 sm" id="help-b" type="button" aria-expanded="false" aria-controls="help">? AJUDA</button>
+        <button class="btn sm" id="reset" type="button">RESTAURAR PADRÃO</button>
+      </div>
+      <div id="help" class="helpbox" hidden>
+        <h3>COR DO QR E DO FUNDO</h3>
+        <p>O leitor precisa de contraste. O ideal é QR escuro sobre fundo claro. O app avisa quando o contraste é baixo ou o QR está invertido (claro sobre escuro), que alguns leitores não leem.</p>
+        <h3>FUNDO TRANSPARENTE</h3>
+        <p>Tira o fundo do PNG e do SVG para você colocar o QR sobre uma arte sua. Só use sobre cor clara e lisa.</p>
+        <h3>CORREÇÃO DE ERRO (L, M, Q, H)</h3>
+        <p>É quanto do QR pode estar sujo, rasgado ou coberto e ainda ser lido: L 7%, M 15%, Q 25%, H 30%. Mais correção deixa o QR mais denso. Use M no dia a dia, H para adesivo e superfícies gastas, L para textos longos.</p>
+        <h3>TAMANHO PNG</h3>
+        <p>512 serve para tela e redes sociais. 1K e 2K servem para imprimir em folha. 4K serve para banner e cartaz grande. O SVG é vetorial e vale para qualquer tamanho.</p>
+        <h3>MARGEM</h3>
+        <p>É o espaço vazio em volta do QR, contado em quadradinhos. O padrão é 4, que é o recomendado. Menos que isso pode atrapalhar a leitura se o QR ficar colado em outras coisas.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-cz">
+    <details id="poster-d">
+      <summary id="h-cz">CARTAZ PARA IMPRIMIR</summary>
+      <p class="desc">Folha A4 com título, o QR bem grande e uma instrução. Pronto para colar na porta, na mesa ou no balcão.</p>
+      <div class="fld"><label for="p-title">TÍTULO</label><input type="text" id="p-title" maxlength="40"></div>
+      <div class="fld"><label for="p-sub">SUBTÍTULO</label><input type="text" id="p-sub" maxlength="70"></div>
+      <div class="fld"><label for="p-foot">RODAPÉ (OPCIONAL)</label><input type="text" id="p-foot" maxlength="60" placeholder="Ex.: @minhaloja · (11) 91234-5678"></div>
+      <div class="fld"><span class="lab">TEMA</span><div class="themes" id="themes" role="group" aria-label="Tema do cartaz"></div></div>
+      <div class="pwrap"><canvas id="poster" width="2480" height="3508" aria-label="Prévia do cartaz"></canvas></div>
+      <div class="btns">
+        <button class="btn b3 sm" id="dl-poster" type="button" disabled>BAIXAR CARTAZ</button>
+        <button class="btn b4 sm" id="print" type="button" disabled>IMPRIMIR</button>
+        <button class="btn b2 sm full" id="wa-poster" type="button" disabled>ENVIAR CARTAZ NO WHATSAPP</button>
+      </div>
+    </details>
+  </section>
+</aside>
+</div>
+
+<footer>Feito por <a href="https://javaijafoi.dev">Peter</a> · <a href="https://github.com/javaijafoi/qrcode">código</a> · QR Code é marca registrada da DENSO WAVE.</footer>
+</div>
+<button class="btn b4 fab sm" id="fab" type="button">VER QR ↓</button>
+<div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
+
+<script src="qrcode.js"></script>
+<script src="payload.js"></script>
+<script src="app.js"></script>
+<script src="/feedback.js" data-app="qrcode" data-pos="left" defer></script>
+</body>
+</html>

@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1230">
 <title>Pico QR: gerador de QR Code grátis para Pix, WhatsApp, Wi-Fi e mais</title>
-<meta name="description" content="Gere QR Code de Pix (com valor), WhatsApp com mensagem, Wi-Fi, cartão de contato da empresa (vCard), link, e-mail, SMS, telefone, localização e evento. Personalize pontos, olhos e o desenho no centro, baixe em PNG ou SVG, envie pelo WhatsApp ou imprima um cartaz. Grátis, sem cadastro, roda no navegador.">
+<meta name="description" content="Gere QR Code grátis de Pix, WhatsApp, Wi-Fi, vCard, link, e-mail e mais. Personalize, baixe em PNG ou SVG e imprima um cartaz. Roda no navegador, sem cadastro.">
 <link rel="canonical" href="https://qrcode.javaijafoi.dev/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Peter (@javaijafoi)">
 <meta property="og:type" content="website">
@@ -22,11 +23,14 @@
 <meta name="twitter:title" content="Pico QR: gerador de QR Code para Pix, WhatsApp, Wi-Fi e mais">
 <meta name="twitter:description" content="QR Code de Pix, WhatsApp, empresa, Wi-Fi, link, e-mail, localização e evento. PNG, SVG e cartaz para imprimir.">
 <meta name="twitter:image" content="https://qrcode.javaijafoi.dev/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230e1230'/%3E%3Cpath fill='%23ffc233' d='M1 1h3v3H1zM5 1h2v1H5zM1 5h1v2H1zM3 5h2v1H3zM6 4h1v3H6z'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://qrcode.javaijafoi.dev/#app","name":"Pico QR","alternateName":"QR.p16","url":"https://qrcode.javaijafoi.dev/","description":"Gerador de QR Code gratuito que roda no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização, evento e perfil de rede social. Estilo com pontos, olhos e desenho no centro, PNG, SVG, envio pelo WhatsApp e cartaz para imprimir.","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"author":{"@type":"Person","name":"Peter","url":"https://javaijafoi.dev","sameAs":["https://github.com/javaijafoi"]},"codeRepository":"https://github.com/javaijafoi/qrcode","image":"https://qrcode.javaijafoi.dev/og.png","featureList":["QR Code de Pix estático (BR Code com CRC16) com valor opcional","QR Code de WhatsApp com mensagem pronta","Cartão de contato de empresa em vCard","Wi-Fi, link, e-mail, SMS, telefone, localização e evento de calendário","Download em PNG (até 4096 px) e SVG vetorial","Cartaz A4 para imprimir com título e instrução","Estilo: pontos quadrados, redondos ou bolinha, olhos redondos e desenho no centro (ou sua foto), com teste de leitura antes de baixar","Enviar o QR ou o cartaz pelo WhatsApp","Cores aleatórias com contraste garantido e menu Avançado (correção de erro, tamanho, margem)","Cores da paleta Pico-16 e aviso de contraste","100% no navegador, sem cadastro e sem enviar dados"]},{"@type":"WebSite","@id":"https://qrcode.javaijafoi.dev/#site","url":"https://qrcode.javaijafoi.dev/","name":"Pico QR","inLanguage":"pt-BR"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Como gerar um QR Code de Pix?","acceptedAnswer":{"@type":"Answer","text":"Escolha Pix, informe a chave (CPF, CNPJ, e-mail, celular ou chave aleatória), o nome de quem recebe e, se quiser, o valor. O Pico QR monta o BR Code estático com CRC16 e você baixa o QR em PNG ou SVG."}},{"@type":"Question","name":"Como fazer um QR Code de WhatsApp com mensagem pronta?","acceptedAnswer":{"@type":"Answer","text":"Escolha WhatsApp, digite o número com DDD e a mensagem. O QR abre a conversa já com o texto preenchido, usando o link wa.me."}},{"@type":"Question","name":"Os dados são enviados para algum servidor?","acceptedAnswer":{"@type":"Answer","text":"Não. O QR Code é gerado no seu navegador. O que você digita fica só no aparelho."}},{"@type":"Question","name":"O QR Code expira?","acceptedAnswer":{"@type":"Answer","text":"Não. É um QR estático: o conteúdo fica gravado na própria imagem, sem depender de nenhum serviço, então funciona para sempre."}}]}]}</script>
 <link rel="preload" href="fonts/ps2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @font-face{font-family:'Press Start 2P';src:url(fonts/ps2p.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Atkinson Hyperlegible Next';font-weight:400;src:url(fonts/atkinson-400.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Atkinson Hyperlegible Next';font-weight:700;src:url(fonts/atkinson-700.woff2) format('woff2');font-display:swap}
@@ -131,7 +135,7 @@ footer{color:var(--c5);padding:6px 0}
 <body>
 <div class="wrap">
 <header>
-  <h1>PICO QR <small>QR.p16</small></h1>
+  <h1>PICO QR <small>QR.p16</small><span class="sr-only"> · gerador de QR Code grátis para Pix, WhatsApp, Wi-Fi e mais</span></h1>
   <p class="tag">Gerador de QR Code para Pix, WhatsApp, empresa, Wi-Fi e mais. Baixe em PNG ou SVG ou imprima um cartaz. Tudo no seu navegador: nada do que você digita sai daqui.</p>
   <div class="pal" id="pal" role="img" aria-label="Paleta Pico-16, 16 cores"></div>
   <p class="pal-l">PALETA PICO-16</p>
@@ -159,6 +163,7 @@ footer{color:var(--c5);padding:6px 0}
       <li><b>Cores?</b> Use fundo claro e QR escuro. O app avisa quando o contraste é baixo ou o QR fica invertido.</li>
     </ul>
   </section>
+<nav class="about card" aria-label="Tipos de QR Code"><p><b>Tipos de QR Code:</b> <a href="/qr-code-pix/">QR Code Pix</a> · <a href="/qr-code-whatsapp/">QR Code WhatsApp</a> · <a href="/qr-code-link/">QR Code de link</a> · <a href="/qr-code-vcard/">QR Code de contato (vCard)</a> · <a href="/qr-code-wifi/">QR Code de Wi-Fi</a> · <a href="/qr-code-email/">QR Code de e-mail</a> · <a href="/qr-code-sms/">QR Code de SMS</a> · <a href="/qr-code-telefone/">QR Code de telefone</a> · <a href="/qr-code-localizacao/">QR Code de localização</a> · <a href="/qr-code-evento/">QR Code de evento</a> · <a href="/qr-code-redes-sociais/">QR Code de redes sociais</a> · <a href="/qr-code-texto/">QR Code de texto</a></p></nav>
 </main>
 
 <aside class="side">
