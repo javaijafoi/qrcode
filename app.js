@@ -29,6 +29,10 @@ const ICONS = {
   evento: ['#.####.#', '########', '#......#', '#.#.#.##', '#......#', '#.#.#..#', '########', '........'],
   perfil: ['..####..', '..#..#..', '..####..', '..####..', '.######.', '########', '#......#', '#......#'],
   dado: ['########', '#......#', '#.##...#', '#.##...#', '#...##.#', '#...##.#', '#......#', '########'],
+  coracao: ['.##..##.', '########', '########', '########', '.######.', '..####..', '...##...', '........'],
+  estrela: ['...##...', '...##...', '########', '.######.', '..####..', '.######.', '.##..##.', '........'],
+  raio: ['....##..', '...##...', '..##....', '.######.', '...##...', '..##....', '.##.....', '##......'],
+  rosto: ['.######.', '#......#', '#.#..#.#', '#......#', '#.#..#.#', '#..##..#', '#......#', '.######.'],
   texto: ['########', '........', '######..', '........', '########', '........', '####....', '........']
 };
 function iconSvg(name) {
@@ -119,11 +123,12 @@ const THEMES = [
   { bg: '#f4ecd8', fg: '#0e1230', ac: '#4f6bed', sh: '#ffc233', mut: '#6b6283' },
   { bg: '#e5484d', fg: '#f4ecd8', ac: '#ffc233', sh: '#7a1f2e', mut: '#fffaf0' }
 ];
-const S = { type: 'pix', vals: {}, fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4, theme: 0, poster: {} };
+const S = { shape: 'sq', eyes: 'sq', center: 'none', type: 'pix', vals: {}, fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4, theme: 0, poster: {} };
 const KEY = 'pq.v1';
 function load() {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, o); } catch (e) {}
   if (!BYID[S.type]) S.type = 'pix';
+  if (S.center === 'img') S.center = 'none';
   if (!S.vals) S.vals = {};
 }
 let saveT;
@@ -183,6 +188,25 @@ function buildStatic() {
   });
   $('#dice').innerHTML = iconSvg('dado');
   $('#dice').addEventListener('click', randomColors);
+  const segS = (host, list, key) => list.forEach(([v, l]) => { const b = mk('button', { type: 'button', 'data-v': v, 'aria-pressed': 'false' }, l); b.addEventListener('click', () => { S[key] = v; refreshOpts(); save(); draw(); }); $(host).appendChild(b); });
+  segS('#shape', [['sq', 'QUADRADO'], ['round', 'REDONDO'], ['dot', 'BOLINHA']], 'shape');
+  segS('#eyes', [['sq', 'QUADRADO'], ['circle', 'REDONDO']], 'eyes');
+  const cen = $('#center');
+  [['none', 'NENHUM'], ['coracao', ''], ['estrela', ''], ['raio', ''], ['rosto', ''], ['pix', '']].forEach(([v, l]) => {
+    const b = mk('button', { type: 'button', class: 'cb', 'data-v': v, 'aria-pressed': 'false', 'aria-label': v === 'none' ? 'Sem imagem no centro' : 'Centro: ' + v }, v === 'none' ? '<span>NAO</span>' : iconSvg(v));
+    b.addEventListener('click', () => { S.center = v; refreshOpts(); save(); draw(); });
+    cen.appendChild(b);
+  });
+  const up = mk('button', { type: 'button', class: 'cb', 'data-v': 'img', 'aria-pressed': 'false', 'aria-label': 'Usar minha imagem no centro' }, '<span>FOTO</span>');
+  up.addEventListener('click', () => $('#cfile').click());
+  cen.appendChild(up);
+  $('#cfile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const im = new Image(), url = URL.createObjectURL(f);
+    im.onload = () => { /* reduz para 256 px e guarda como PNG */ const k = Math.min(1, 256 / Math.max(im.width, im.height)), cv = mk('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); const out = new Image(); out.onload = () => { centerImg = out; S.center = 'img'; refreshOpts(); save(); draw(); }; out.src = cv.toDataURL('image/png'); URL.revokeObjectURL(url); };
+    im.onerror = () => URL.revokeObjectURL(url);
+    im.src = url; e.target.value = '';
+  });
   $('#transp').addEventListener('change', e => { S.transp = e.target.checked; save(); draw(); });
   ['title', 'sub', 'foot'].forEach(k => $('#p-' + k).addEventListener('input', e => { (S.poster[S.type] = S.poster[S.type] || {})[k] = e.target.value; save(); drawPoster(); }));
   $('#dl-png').addEventListener('click', dlPng);
@@ -191,7 +215,7 @@ function buildStatic() {
   $('#wa').addEventListener('click', () => shareImage('qr'));
   $('#wa-poster').addEventListener('click', () => shareImage('poster'));
   $('#help-b').addEventListener('click', () => { const h = $('#help'), o = h.hidden; h.hidden = !o; $('#help-b').setAttribute('aria-expanded', String(o)); });
-  $('#reset').addEventListener('click', () => { Object.assign(S, { fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4 }); refreshOpts(); save(); draw(); });
+  $('#reset').addEventListener('click', () => { Object.assign(S, { fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4, shape: 'sq', eyes: 'sq', center: 'none' }); refreshOpts(); save(); draw(); });
   $('#dl-poster').addEventListener('click', dlPoster);
   $('#print').addEventListener('click', printPoster);
   $('#fab').addEventListener('click', () => $('#h-qr').scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -202,6 +226,8 @@ function refreshOpts() {
   document.querySelectorAll('.sw').forEach(b => { const k = b.parentNode.id === 'sw-fg' ? 'fg' : 'bg'; b.setAttribute('aria-pressed', String(S[k].toLowerCase() === b.dataset.c)); });
   [['#ec', 'ec'], ['#px', 'px'], ['#qz', 'qz']].forEach(([h, k]) => document.querySelectorAll(h + ' button').forEach(b => b.setAttribute('aria-pressed', String(String(S[k]) === b.dataset.v))));
   document.querySelectorAll('.th').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === S.theme)));
+  [['#shape', 'shape'], ['#eyes', 'eyes']].forEach(([h, k]) => document.querySelectorAll(h + ' button').forEach(b => b.setAttribute('aria-pressed', String(S[k] === b.dataset.v))));
+  document.querySelectorAll('#center .cb').forEach(b => b.setAttribute('aria-pressed', String(S.center === b.dataset.v)));
   $('#transp').checked = !!S.transp;
 }
 
@@ -298,7 +324,7 @@ function draw() {
   try { res = PQ.build(S.type, vals()); } catch (e) { err = e.message; }
   warn.textContent = '';
   if (res) {
-    try { cur = { text: res.text, note: res.note || '', m: matrix(res.text, S.ec) }; }
+    try { cur = { text: res.text, note: res.note || '', m: matrix(res.text, centerBox0() ? 'H' : S.ec) }; }
     catch (e) { err = 'Conteúdo grande demais para um QR Code. Reduza o texto ou use a correção de erro L.'; }
   }
   const btns = ['#dl-png', '#dl-svg', '#copy', '#wa', '#dl-poster', '#print', '#wa-poster'];
@@ -325,20 +351,83 @@ function draw() {
   if (!S.transp && lum(S.fg) > lum(S.bg)) warn.textContent = 'QR claro sobre fundo escuro: vários leitores não conseguem ler. Prefira QR escuro no fundo claro.';
   else if (!S.transp && ratio < 4) warn.textContent = 'Contraste baixo (' + ratio.toFixed(1) + '). Escureça o QR ou clareie o fundo para ler melhor.';
   else if (S.qz < 4) warn.textContent = 'Margem menor que 4 pode atrapalhar a leitura se o QR ficar colado em outras coisas.';
+  scheduleCheck();
   drawPoster();
 }
 
+const centerBox0 = () => S.center !== 'none' && (S.center !== 'img' || centerImg);
+let centerImg = null; /* imagem do usuário (só na memória) */
+const isEye = (n, r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+function centerBox(n) {
+  if (S.center === 'none' || (S.center === 'img' && !centerImg)) return null;
+  let k = Math.round(n * 0.21); if (k % 2 === 0) k++; k = Math.max(5, k);
+  return { c0: Math.floor((n - k) / 2), k };
+}
+function rrp(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const eyeR = () => S.eyes === 'circle' ? [3.5, 2.5, 1.5] : [0, 0, 0];
+
 function paint(ctx, m, cell, qz, fg, bg) {
-  const total = m.n + 2 * qz;
+  const n = m.n, total = n + 2 * qz, cb = centerBox(n);
   ctx.clearRect(0, 0, total * cell, total * cell);
   if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, total * cell, total * cell); }
   ctx.fillStyle = fg;
-  for (let r = 0; r < m.n; r++) {
-    let c = 0;
-    while (c < m.n) {
-      if (m.get(r, c)) { let e = c; while (e < m.n && m.get(r, e)) e++; ctx.fillRect((c + qz) * cell, (r + qz) * cell, (e - c) * cell, cell); c = e; } else c++;
+  const plain = S.shape === 'sq' && S.eyes === 'sq' && !cb;
+  const inCenter = (r, c) => cb && r >= cb.c0 && r < cb.c0 + cb.k && c >= cb.c0 && c < cb.c0 + cb.k;
+  if (plain) {
+    for (let r = 0; r < n; r++) { let c = 0; while (c < n) { if (m.get(r, c)) { let e = c; while (e < n && m.get(r, e)) e++; ctx.fillRect((c + qz) * cell, (r + qz) * cell, (e - c) * cell, cell); c = e; } else c++; } }
+    return;
+  }
+  ctx.beginPath();
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (!m.get(r, c) || isEye(n, r, c) || inCenter(r, c)) continue;
+    const x = (c + qz) * cell, y = (r + qz) * cell;
+    if (S.shape === 'dot') { ctx.moveTo(x + cell * 0.5 + cell * 0.47, y + cell * 0.5); ctx.arc(x + cell * 0.5, y + cell * 0.5, cell * 0.47, 0, Math.PI * 2); }
+    else if (S.shape === 'round') rrp(ctx, x + cell * 0.04, y + cell * 0.04, cell * 0.92, cell * 0.92, cell * 0.32);
+    else ctx.rect(x, y, cell, cell);
+  }
+  ctx.fill();
+  const [R1, R2, R3] = eyeR();
+  [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, c]) => {
+    const x = (c + qz) * cell, y = (r + qz) * cell;
+    ctx.beginPath(); rrp(ctx, x, y, 7 * cell, 7 * cell, R1 * cell); rrp(ctx, x + cell, y + cell, 5 * cell, 5 * cell, R2 * cell); ctx.fill('evenodd');
+    ctx.beginPath(); rrp(ctx, x + 2 * cell, y + 2 * cell, 3 * cell, 3 * cell, R3 * cell); ctx.fill();
+  });
+  if (cb) {
+    const x = (cb.c0 + qz) * cell, y = (cb.c0 + qz) * cell, s = cb.k * cell;
+    ctx.fillStyle = bg || '#fffaf0'; ctx.beginPath(); rrp(ctx, x, y, s, s, cell * 0.8); ctx.fill();
+    const pad = cell * 0.7, inner = s - 2 * pad;
+    if (S.center === 'img' && centerImg) {
+      const k = Math.min(inner / centerImg.width, inner / centerImg.height), w = centerImg.width * k, h = centerImg.height * k;
+      ctx.drawImage(centerImg, x + (s - w) / 2, y + (s - h) / 2, w, h);
+    } else if (ICONS[S.center]) {
+      ctx.fillStyle = fg; const px = inner / 8;
+      ICONS[S.center].forEach((row, yy) => { for (let xx = 0; xx < 8; xx++) if (row[xx] === '#') ctx.fillRect(Math.round((x + pad + xx * px) * 100) / 100, y + pad + yy * px, px + 0.5, px + 0.5); });
     }
   }
+}
+
+/* ---------- checagem de leitura (só quando há estilo) ---------- */
+let chkT, chkId = 0, jsqrP = null;
+function loadJsqr() { if (window.jsQR) return Promise.resolve(); if (!jsqrP) jsqrP = new Promise((ok, no) => { const s = mk('script', { src: 'jsqr.js' }); s.onload = ok; s.onerror = no; document.head.appendChild(s); }); return jsqrP; }
+function scheduleCheck() {
+  const box = $('#qrcheck'), styled = S.shape !== 'sq' || S.eyes !== 'sq' || centerBox0();
+  clearTimeout(chkT);
+  if (!styled || !cur) { box.textContent = ''; box.className = 'chk-s'; return; }
+  box.textContent = 'TESTANDO A LEITURA...'; box.className = 'chk-s';
+  const id = ++chkId;
+  chkT = setTimeout(async () => {
+    try {
+      await loadJsqr();
+      const total = cur.m.n + 2 * S.qz, cell = Math.max(4, Math.ceil(700 / total)), px = cell * total;
+      const cv = mk('canvas'); cv.width = cv.height = px;
+      paint(cv.getContext('2d'), cur.m, cell, S.qz, S.fg, S.transp ? '#ffffff' : S.bg);
+      const d = cv.getContext('2d').getImageData(0, 0, px, px);
+      const r = window.jsQR(d.data, px, px, { inversionAttempts: 'dontInvert' });
+      if (id !== chkId) return;
+      if (r && r.data === cur.text) { box.textContent = 'OK: LEITURA TESTADA'; box.className = 'chk-s ok'; }
+      else { box.textContent = 'ATENCAO: NAO LEU NO TESTE. USE O CENTRO MENOR, PONTOS QUADRADOS OU CORES MAIS FORTES.'; box.className = 'chk-s bad'; }
+    } catch (e) { if (id === chkId) { box.textContent = ''; } }
+  }, 250);
 }
 
 /* ---------- downloads ---------- */
@@ -361,11 +450,41 @@ function dlPng() {
   cv.toBlob(b => { saveBlob(b, slug() + '-' + px + 'px.png'); flash($('#dl-png'), px + ' PX OK'); });
 }
 function svgText() {
-  const m = cur.m, q = S.qz, total = m.n + 2 * q;
-  let d = '';
-  for (let r = 0; r < m.n; r++) { let c = 0; while (c < m.n) { if (m.get(r, c)) { let e = c; while (e < m.n && m.get(r, e)) e++; d += 'M' + (c + q) + ' ' + (r + q) + 'h' + (e - c) + 'v1h-' + (e - c) + 'z'; c = e; } else c++; } }
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + total * 10 + '" height="' + total * 10 + '" shape-rendering="crispEdges">' +
-    (S.transp ? '' : '<rect width="' + total + '" height="' + total + '" fill="' + S.bg + '"/>') + '<path fill="' + S.fg + '" d="' + d + '"/></svg>\n';
+  const m = cur.m, n = m.n, q = S.qz, total = n + 2 * q, cb = centerBox(n);
+  const f = v => Math.round(v * 1000) / 1000;
+  const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return r <= 0 ? 'M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'z' : 'M' + f(x + r) + ' ' + f(y) + 'h' + f(w - 2 * r) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(r) + ' ' + f(r) + 'v' + f(h - 2 * r) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(-r) + ' ' + f(r) + 'h' + f(-(w - 2 * r)) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(-r) + ' ' + f(-r) + 'v' + f(-(h - 2 * r)) + 'a' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(r) + ' ' + f(-r) + 'z'; };
+  const inC = (r, c) => cb && r >= cb.c0 && r < cb.c0 + cb.k && c >= cb.c0 && c < cb.c0 + cb.k;
+  let d = '', body = '';
+  const plain = S.shape === 'sq' && S.eyes === 'sq' && !cb;
+  if (plain) {
+    for (let r = 0; r < n; r++) { let c = 0; while (c < n) { if (m.get(r, c)) { let e = c; while (e < n && m.get(r, e)) e++; d += 'M' + (c + q) + ' ' + (r + q) + 'h' + (e - c) + 'v1h-' + (e - c) + 'z'; c = e; } else c++; } }
+  } else {
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (!m.get(r, c) || isEye(n, r, c) || inC(r, c)) continue;
+      const x = c + q, y = r + q;
+      if (S.shape === 'dot') d += 'M' + f(x + 0.5 + 0.47) + ' ' + f(y + 0.5) + 'a0.47 0.47 0 1 0 -0.94 0a0.47 0.47 0 1 0 0.94 0z';
+      else if (S.shape === 'round') d += rr(x + 0.04, y + 0.04, 0.92, 0.92, 0.32);
+      else d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    }
+    const [R1, R2, R3] = eyeR(); let e = '';
+    [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, c]) => { const x = c + q, y = r + q; e += rr(x, y, 7, 7, R1) + rr(x + 1, y + 1, 5, 5, R2) + rr(x + 2, y + 2, 3, 3, R3); });
+    body += '<path fill="' + S.fg + '" fill-rule="evenodd" d="' + e + '"/>';
+  }
+  let ctr = '';
+  if (cb) {
+    const x = cb.c0 + q, s = cb.k, pad = 0.7, inner = s - 2 * pad;
+    ctr += '<path fill="' + (S.transp ? '#fffaf0' : S.bg) + '" d="' + rr(x, x, s, s, 0.8) + '"/>';
+    if (S.center === 'img' && centerImg) {
+      const k = Math.min(inner / centerImg.width, inner / centerImg.height), w = centerImg.width * k, h = centerImg.height * k;
+      ctr += '<image x="' + f(x + (s - w) / 2) + '" y="' + f(x + (s - h) / 2) + '" width="' + f(w) + '" height="' + f(h) + '" href="' + centerImg.src + '"/>';
+    } else if (ICONS[S.center]) {
+      const px = inner / 8; let p = '';
+      ICONS[S.center].forEach((row, yy) => { for (let xx = 0; xx < 8; xx++) if (row[xx] === '#') p += 'M' + f(x + pad + xx * px) + ' ' + f(x + pad + yy * px) + 'h' + f(px) + 'v' + f(px) + 'h' + f(-px) + 'z'; });
+      ctr += '<path fill="' + S.fg + '" d="' + p + '"/>';
+    }
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + total * 10 + '" height="' + total * 10 + '"' + (plain ? ' shape-rendering="crispEdges"' : '') + '>' +
+    (S.transp ? '' : '<rect width="' + total + '" height="' + total + '" fill="' + S.bg + '"/>') + (d ? '<path fill="' + S.fg + '" d="' + d + '"/>' : '') + body + ctr + '</svg>\n';
 }
 function dlSvg() { if (!cur) return; saveBlob(new Blob([svgText()], { type: 'image/svg+xml' }), slug() + '.svg'); flash($('#dl-svg'), 'SVG OK'); }
 async function copyText() {

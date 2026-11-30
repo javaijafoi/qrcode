@@ -8,6 +8,7 @@ Pix (BR Code com CRC16, valor opcional), WhatsApp (wa.me com mensagem), Empresa 
 ## Recursos
 - Download em **PNG** (512 a 4096 px, módulos em escala inteira) e **SVG** vetorial.
 - **Cartaz A4** com título, subtítulo, QR grande e 6 temas; baixa em PNG ou imprime.
+- **Estilo** (menu fechado): pontos quadrados, redondos ou bolinha; olhos quadrados ou redondos; desenho no centro (coração, estrela, raio, rosto, Pix) ou sua própria foto. Com centro o app usa correção H e **testa a leitura** (jsQR) antes de você baixar.
 - Botão de dado: cores aleatórias com contraste garantido.
 - Menu **Avançado** recolhido (cores, correção de erro, tamanho, margem) com ajuda e botão de restaurar padrão.
 - **Enviar no WhatsApp**: compartilha a imagem do QR (ou do cartaz) pelo celular; no PC copia a imagem e abre o WhatsApp Web.
@@ -19,6 +20,7 @@ Pix (BR Code com CRC16, valor opcional), WhatsApp (wa.me com mensagem), Empresa 
 - `index.html`: interface e estilo.
 - `app.js`: formulários, QR, PNG/SVG e cartaz.
 - `payload.js`: monta o texto de cada tipo (sem DOM), incluindo o Pix.
+- `jsqr.js`: [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0), carregado só quando há estilo, para testar a leitura.
 - `qrcode.js`: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
 - `test/payload.test.js`: `node test/payload.test.js`.
 
