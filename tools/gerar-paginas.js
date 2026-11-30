@@ -63,10 +63,11 @@ const SR = '.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip
 if (!src.includes('.sr-only')) src = src.replace('<style>', '<style>\n' + SR);
 const nav = '<nav class="about card" aria-label="Tipos de QR Code"><p><b>Tipos de QR Code:</b> ' + PAGES.map((p) => `<a href="/${p.slug}/">${p.nome}</a>`).join(' · ') + '</p></nav>\n';
 if (!src.includes('aria-label="Tipos de QR Code"')) src = src.replace('</main>', nav + '</main>');
+if (!src.includes('<base href="/">')) src = src.replace('<head>', '<head>\n<base href="/">');
 fs.writeFileSync(path.join(root, 'index.html'), src);
 
 for (const p of PAGES) {
-  let h = src.replace('<head>', '<head>\n<base href="/">');
+  let h = src;
   const url = `${SITE}/${p.slug}/`;
   const set = (re, v) => { if (!re.test(h)) throw new Error('sem ' + re); h = h.replace(re, v); };
   set(/<title>.*?<\/title>/, `<title>${esc(p.title)} | Pico QR</title>`);
