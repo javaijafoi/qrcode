@@ -1,6 +1,6 @@
 # Pico QR
 
-> Gerador de QR Code gratuito que roda no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização, evento e redes sociais. Baixa em PNG ou SVG e monta cartaz A4 para imprimir. Feito por Peter (@javaijafoi), São Paulo, Brasil.
+> Gerador de QR Code gratuito que roda no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização, evento e redes sociais. Estilo com pontos, olhos e desenho no centro, envio pelo WhatsApp, PNG ou SVG e cartaz A4 para imprimir. Feito por Peter (@javaijafoi), São Paulo, Brasil.
 
 Nada é enviado a servidor. Os QR Codes são estáticos (não expiram). O Pix é um BR Code estático com CRC16; o site não processa pagamentos.
 
@@ -9,6 +9,11 @@ Nada é enviado a servidor. Os QR Codes são estáticos (não expiram). O Pix é
 
 ## Tipos
 - Pix, WhatsApp, Link, Empresa (vCard), Wi-Fi, E-mail, SMS, Telefone, Local, Evento, Redes e Texto.
+
+## Recursos
+- Estilo: pontos quadrados, redondos ou bolinha; olhos quadrados ou redondos; desenho no centro (coração, estrela, raio, rosto, Pix) ou sua foto, com teste de leitura antes de baixar.
+- Menu Avançado: cores da paleta Pico-16, correção de erro, tamanho e margem. Botão de dado para cores aleatórias com contraste garantido.
+- Enviar no WhatsApp: compartilha a imagem do QR ou do cartaz.
 
 ## Links
 - [Código](https://github.com/javaijafoi/qrcode): HTML e JavaScript puro, sem build.
