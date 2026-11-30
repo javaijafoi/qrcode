@@ -30,6 +30,7 @@ const ICONS = {
   local: ['..####..', '.#....#.', '.#.##.#.', '.#....#.', '..#..#..', '..#..#..', '...##...', '........'],
   evento: ['#.####.#', '########', '#......#', '#.#.#.##', '#......#', '#.#.#..#', '########', '........'],
   perfil: ['..####..', '..#..#..', '..####..', '..####..', '.######.', '########', '#......#', '#......#'],
+  dado: ['########', '#......#', '#.##...#', '#.##...#', '#...##.#', '#...##.#', '#......#', '########'],
   texto: ['########', '........', '######..', '........', '########', '........', '####....', '........']
 };
 function iconSvg(name) {
@@ -182,6 +183,8 @@ function buildStatic() {
     b.addEventListener('click', () => { S.theme = i; refreshOpts(); save(); drawPoster(); });
     th.appendChild(b);
   });
+  $('#dice').innerHTML = iconSvg('dado');
+  $('#dice').addEventListener('click', randomColors);
   $('#transp').addEventListener('change', e => { S.transp = e.target.checked; save(); draw(); });
   ['title', 'sub', 'foot'].forEach(k => $('#p-' + k).addEventListener('input', e => { (S.poster[S.type] = S.poster[S.type] || {})[k] = e.target.value; save(); drawPoster(); }));
   $('#dl-png').addEventListener('click', dlPng);
@@ -259,6 +262,16 @@ function setType(id, user) {
   draw();
   try { history.replaceState(null, '', '#' + id); } catch (e) {}
   if (user && matchMedia('(max-width:979px)').matches) $('#form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- cores aleatórias (sempre com contraste para ler) ---------- */
+function randomColors() {
+  const opts = [];
+  PAL.forEach(f => PAL.forEach(b => { if (lum(f) < lum(b) && contrast(f, b) >= 5.5 && !(f.toLowerCase() === S.fg.toLowerCase() && b.toLowerCase() === S.bg.toLowerCase())) opts.push([f, b]); }));
+  const p = opts[Math.floor(Math.random() * opts.length)];
+  if (!p) return;
+  S.fg = p[0]; S.bg = p[1]; S.transp = false;
+  refreshOpts(); save(); draw();
 }
 
 /* ---------- QR ---------- */
