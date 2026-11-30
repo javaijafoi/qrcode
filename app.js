@@ -41,6 +41,7 @@ function iconSvg(name) {
   return '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="' + p + '"/></svg>';
 }
 
+const SLUG = { pix: 'qr-code-pix', whatsapp: 'qr-code-whatsapp', link: 'qr-code-link', contato: 'qr-code-vcard', wifi: 'qr-code-wifi', email: 'qr-code-email', sms: 'qr-code-sms', tel: 'qr-code-telefone', local: 'qr-code-localizacao', evento: 'qr-code-evento', perfil: 'qr-code-redes-sociais', texto: 'qr-code-texto' };
 /* ---------- tipos e campos ---------- */
 const T = [
   { id: 'pix', name: 'PIX', desc: 'QR de Pix estático (BR Code). Funciona em qualquer banco. Deixe o valor em branco para quem paga digitar.', poster: ['PAGUE COM PIX', 'Aponte a câmera ou o app do banco'],
@@ -284,7 +285,7 @@ function setType(id, user) {
   $('#p-sub').value = p.sub != null ? p.sub : d[1];
   $('#p-foot').value = p.foot || '';
   draw();
-  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  try { history.replaceState(null, '', SLUG[id] && (user || document.body.dataset.t) ? '/' + SLUG[id] + '/' : '#' + id); } catch (e) {}
   if (user && matchMedia('(max-width:979px)').matches) $('#form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -635,7 +636,8 @@ async function printPoster() {
 /* ---------- início ---------- */
 load();
 const h = (location.hash || '').replace('#', '');
-if (BYID[h]) S.type = h;
+if (BYID[document.body.dataset.t]) S.type = document.body.dataset.t;
+else if (BYID[h]) S.type = h;
 buildStatic();
 cityUI = setupCity();
 fixCaps(document);

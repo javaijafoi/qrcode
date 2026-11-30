@@ -18,3 +18,17 @@ Nada é enviado a servidor. Os QR Codes são estáticos (não expiram). O Pix é
 ## Links
 - [Código](https://github.com/javaijafoi/qrcode): HTML e JavaScript puro, sem build.
 - [Portfólio do autor](https://javaijafoi.dev): outros projetos.
+
+## Página por tipo de QR
+- [QR Code Pix](https://qrcode.javaijafoi.dev/qr-code-pix/)
+- [QR Code WhatsApp](https://qrcode.javaijafoi.dev/qr-code-whatsapp/)
+- [QR Code de link](https://qrcode.javaijafoi.dev/qr-code-link/)
+- [QR Code de contato (vCard)](https://qrcode.javaijafoi.dev/qr-code-vcard/)
+- [QR Code de Wi-Fi](https://qrcode.javaijafoi.dev/qr-code-wifi/)
+- [QR Code de e-mail](https://qrcode.javaijafoi.dev/qr-code-email/)
+- [QR Code de SMS](https://qrcode.javaijafoi.dev/qr-code-sms/)
+- [QR Code de telefone](https://qrcode.javaijafoi.dev/qr-code-telefone/)
+- [QR Code de localização](https://qrcode.javaijafoi.dev/qr-code-localizacao/)
+- [QR Code de evento](https://qrcode.javaijafoi.dev/qr-code-evento/)
+- [QR Code de redes sociais](https://qrcode.javaijafoi.dev/qr-code-redes-sociais/)
+- [QR Code de texto](https://qrcode.javaijafoi.dev/qr-code-texto/)
