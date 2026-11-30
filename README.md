@@ -1,4 +1,4 @@
-# Pico QR — gerador de QR Code (PICO-32)
+# Pico QR — gerador de QR Code (PICO-16)
 
 Gerador de QR Code de um arquivo só, 100% no navegador. No ar em **https://qrcode.javaijafoi.dev**.
 
@@ -8,9 +8,10 @@ Pix (BR Code com CRC16, valor opcional), WhatsApp (wa.me com mensagem), Empresa 
 ## Recursos
 - Download em **PNG** (512 a 4096 px, módulos em escala inteira) e **SVG** vetorial.
 - **Cartaz A4** com título, subtítulo, QR grande e 6 temas; baixa em PNG ou imprime.
+- Botão de dado: cores aleatórias com contraste garantido.
 - Menu **Avançado** recolhido (cores, correção de erro, tamanho, margem) com ajuda e botão de restaurar padrão.
 - **Enviar no WhatsApp**: compartilha a imagem do QR (ou do cartaz) pelo celular; no PC copia a imagem e abre o WhatsApp Web.
-- Cores da paleta **PICO-32** (32 cores criadas para a família Pico), fundo transparente, correção de erro L/M/Q/H, margem, aviso de contraste.
+- Cores da paleta **PICO-16** (16 cores, as mesmas do Pico Quiz), fundo transparente, correção de erro L/M/Q/H, margem, aviso de contraste.
 - Texto e traços nítidos em qualquer escala do Windows (`devicePixelRatio` inteiro).
 - Sem servidor e sem cadastro; os últimos dados ficam no `localStorage`.
 
