@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const $ = s => document.querySelector(s);
-const PAL = ['#0b0d1f','#151833','#22264a','#363b66','#565c8c','#8a90b8','#c3c7e0','#f6f3ec','#3a1020','#7a1f3d','#c8344a','#ff6b57','#ff9a3c','#ffc93c','#fff07a','#0e3b3a','#1f7a5c','#3fbf6e','#9be564','#12577a','#1f8fcc','#4cc9f0','#a4eaff','#3b1f6b','#6d3fc7','#a56bff','#ff6fb5','#ffb3d9','#5c3a2a','#a86a3d','#e6b98a','#2e4a2a'];
+const PAL = ['#0e1230','#1b2152','#2d3a8c','#4f6bed','#8ea2ff','#f4ecd8','#fffaf0','#c9bfa5','#6b6283','#3a2f5b','#2fbf71','#145c3a','#e5484d','#7a1f2e','#ffc233','#ff8a3d'];
 
 /* ---------- escala inteira: texto e traços nítidos em qualquer escala do Windows ---------- */
 function setScale() {
@@ -113,14 +113,14 @@ const BYID = Object.fromEntries(T.map(t => [t.id, t]));
 
 /* ---------- estado ---------- */
 const THEMES = [
-  { bg: '#0b0d1f', fg: '#f6f3ec', ac: '#ffc93c', sh: '#c8344a', mut: '#c3c7e0' },
-  { bg: '#ffc93c', fg: '#0b0d1f', ac: '#c8344a', sh: '#fff07a', mut: '#3a1020' },
-  { bg: '#3b1f6b', fg: '#f6f3ec', ac: '#ff6fb5', sh: '#0b0d1f', mut: '#c3c7e0' },
-  { bg: '#0e3b3a', fg: '#f6f3ec', ac: '#9be564', sh: '#0b0d1f', mut: '#a4eaff' },
-  { bg: '#f6f3ec', fg: '#0b0d1f', ac: '#1f8fcc', sh: '#ffc93c', mut: '#565c8c' },
-  { bg: '#c8344a', fg: '#f6f3ec', ac: '#fff07a', sh: '#3a1020', mut: '#ffb3d9' }
+  { bg: '#0e1230', fg: '#f4ecd8', ac: '#ffc233', sh: '#e5484d', mut: '#c9bfa5' },
+  { bg: '#ffc233', fg: '#0e1230', ac: '#e5484d', sh: '#ff8a3d', mut: '#3a2f5b' },
+  { bg: '#3a2f5b', fg: '#f4ecd8', ac: '#ff8a3d', sh: '#0e1230', mut: '#c9bfa5' },
+  { bg: '#145c3a', fg: '#f4ecd8', ac: '#2fbf71', sh: '#0e1230', mut: '#c9bfa5' },
+  { bg: '#f4ecd8', fg: '#0e1230', ac: '#4f6bed', sh: '#ffc233', mut: '#6b6283' },
+  { bg: '#e5484d', fg: '#f4ecd8', ac: '#ffc233', sh: '#7a1f2e', mut: '#fffaf0' }
 ];
-const S = { type: 'pix', vals: {}, fg: '#0b0d1f', bg: '#f6f3ec', transp: false, ec: 'M', px: 1024, qz: 4, theme: 0, poster: {} };
+const S = { type: 'pix', vals: {}, fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4, theme: 0, poster: {} };
 const KEY = 'pq.v1';
 function load() {
   try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(S, o); } catch (e) {}
@@ -190,7 +190,7 @@ function buildStatic() {
   $('#wa').addEventListener('click', () => shareImage('qr'));
   $('#wa-poster').addEventListener('click', () => shareImage('poster'));
   $('#help-b').addEventListener('click', () => { const h = $('#help'), o = h.hidden; h.hidden = !o; $('#help-b').setAttribute('aria-expanded', String(o)); });
-  $('#reset').addEventListener('click', () => { Object.assign(S, { fg: '#0b0d1f', bg: '#f6f3ec', transp: false, ec: 'M', px: 1024, qz: 4 }); refreshOpts(); save(); draw(); });
+  $('#reset').addEventListener('click', () => { Object.assign(S, { fg: '#0e1230', bg: '#f4ecd8', transp: false, ec: 'M', px: 1024, qz: 4 }); refreshOpts(); save(); draw(); });
   $('#dl-poster').addEventListener('click', dlPoster);
   $('#print').addEventListener('click', printPoster);
   $('#fab').addEventListener('click', () => $('#h-qr').scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -414,7 +414,7 @@ async function drawPoster() {
     ctx.fillStyle = th.ac; ctx.fillRect(s, s, W - 2 * s, s * 0.6); ctx.fillRect(s, H - 1.6 * s, W - 2 * s, s * 0.6); ctx.fillRect(s, s, s * 0.6, H - 2 * s); ctx.fillRect(W - 1.6 * s, s, s * 0.6, H - 2 * s);
     ctx.fillStyle = th.fg; ctx.globalAlpha = 0.25; ctx.fillRect(2 * s, 2 * s, W - 4 * s, s * 0.25); ctx.fillRect(2 * s, H - 2.25 * s, W - 4 * s, s * 0.25); ctx.globalAlpha = 1;
     /* tira de paleta */
-    const sw = (W - 6 * s) / 32;
+    const sw = (W - 6 * s) / 16;
     PAL.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(3 * s + i * sw, 3.2 * s, Math.ceil(sw), s * 0.8); });
     const P = S.poster[S.type] || {}, d = BYID[S.type].poster;
     const title = noacc((P.title != null ? P.title : d[0]).toUpperCase()).trim(), sub = (P.sub != null ? P.sub : d[1]).trim(), foot = (P.foot || '').trim();
@@ -436,7 +436,7 @@ async function drawPoster() {
       ctx.fillStyle = '#000'; ctx.fillRect(x0 - pad + s * 0.6, y0 - pad + s * 0.6, size + 2 * pad, size + 2 * pad);
       ctx.fillStyle = th.ac; ctx.fillRect(x0 - pad, y0 - pad, size + 2 * pad, size + 2 * pad);
       const tmp = mk('canvas'); tmp.width = tmp.height = size;
-      paint(tmp.getContext('2d'), cur.m, cell, qz, '#0b0d1f', '#f6f3ec');
+      paint(tmp.getContext('2d'), cur.m, cell, qz, '#0e1230', '#f4ecd8');
       ctx.drawImage(tmp, x0, y0);
       y = y0 + size + pad;
     } else {
