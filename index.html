@@ -114,6 +114,7 @@ details[open]>summary::before{content:"▼"}
 .th[aria-pressed=true]{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*1)}
 .centers{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cb{aspect-ratio:1;min-height:calc(var(--u)*40);display:flex;align-items:center;justify-content:center;background:var(--c2);color:var(--c6);border:calc(var(--u)*2) solid var(--c3);padding:0;cursor:pointer;font:var(--p-s)/1.2 'Press Start 2P',monospace}.cb svg{width:calc(var(--ic)*.8);height:calc(var(--ic)*.8);fill:currentColor;shape-rendering:crispEdges}.cb[aria-pressed=true]{background:var(--c13);color:#000;border-color:#000}.cb:focus-visible{outline:calc(var(--u)*3) solid var(--c14);outline-offset:calc(var(--u)*2)}@media (max-width:420px){.centers{grid-template-columns:repeat(4,1fr)}}
 .chk-s{margin:10px 0 0;font:var(--p-s)/1.7 'Press Start 2P',monospace;color:var(--c5);min-height:1em}.chk-s.ok{color:var(--c17)}.chk-s.bad{color:var(--c12)}
+.combo{position:relative}.combo ul{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--c0);border:calc(var(--u)*2) solid var(--c21);max-height:320px;overflow:auto}.combo li{padding:12px 10px;cursor:pointer;min-height:44px}.combo li[aria-selected=true],.combo li:hover{background:var(--c2);color:var(--c14)}
 .helpbox{margin-top:12px;border:calc(var(--u)*2) dashed var(--c4);padding:12px}.helpbox h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:10px 0 4px}.helpbox h3:first-child{margin-top:0}.helpbox p{margin:0;color:var(--c6)}
 .about p{margin:0 0 10px;color:var(--c6)}
 .about h3{font:700 15px/1.6 var(--txt);color:var(--c26);margin:14px 0 6px}
@@ -189,7 +190,8 @@ footer{color:var(--c5);padding:6px 0}
     <details id="adv">
       <summary id="h-cfg">AVANÇADO</summary>
       <p class="desc">Cores, correção de erro, tamanho e margem. O padrão já funciona bem para a maioria dos casos.</p>
-      <div class="opt" style="margin-top:0"><span class="lab">COR DO QR</span><div class="sws" id="sw-fg" role="group" aria-label="Cor do QR"></div></div>
+      <div class="opt" id="city-block" hidden><label for="city-in" class="lab">CIDADE DO PIX</label><div class="combo"><input type="text" id="city-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off" spellcheck="false" placeholder="Digite e escolha: Campinas - SP"><ul id="city-list" role="listbox" hidden></ul></div><p class="help">O padrão do Pix exige uma cidade, mas quase nenhum banco usa. Já vem São Paulo. Escolha na lista para sair no formato certo.</p></div>
+      <div class="opt"><span class="lab">COR DO QR</span><div class="sws" id="sw-fg" role="group" aria-label="Cor do QR"></div></div>
       <div class="opt"><span class="lab">COR DO FUNDO</span><div class="sws" id="sw-bg" role="group" aria-label="Cor do fundo"></div></div>
       <div class="opt"><label class="chk"><input type="checkbox" id="transp"><span>Fundo transparente (PNG e SVG)</span></label></div>
       <div class="opts2 opt">

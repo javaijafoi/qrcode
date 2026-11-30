@@ -47,7 +47,6 @@ const T = [
     f: [
       { k: 'key', l: 'CHAVE PIX', ph: 'CPF, CNPJ, e-mail, celular ou chave aleatória', t: 'text' },
       { k: 'name', l: 'NOME DE QUEM RECEBE', ph: 'Maria da Silva', t: 'text', max: 25, help: 'Até 25 letras, sem acento.' },
-      { k: 'city', l: 'CIDADE', ph: 'São Paulo', t: 'text', max: 15 },
       { k: 'amount', l: 'VALOR (OPCIONAL)', ph: '25,00', t: 'text', inputmode: 'decimal' },
       { k: 'desc', l: 'MENSAGEM (OPCIONAL)', ph: 'Pedido 123', t: 'text', max: 40 }
     ] },
@@ -271,6 +270,7 @@ function renderForm() {
   });
   $('#tdesc').textContent = t.desc;
   fixCaps(f);
+  if (cityUI) cityUI.show();
 }
 let lastGeo = null;
 function shouldRerenderPlace(v) { const g = /^\s*-?\d/.test(v.place || ''); const r = g !== lastGeo; lastGeo = g; return r; }
@@ -297,6 +297,51 @@ function randomColors() {
   S.fg = p[0]; S.bg = p[1]; S.transp = false;
   refreshOpts(); save(); draw();
 }
+
+/* ---------- cidade do Pix: busca única "Cidade - UF" (lista do IBGE) ---------- */
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let cityData = null, cityP = null;
+function loadCities() {
+  const parse = () => { cityData = (window.CIDADES || []).map(x => { const i = x.lastIndexOf(','); return { n: x.slice(0, i), uf: x.slice(i + 1), k: norm(x.slice(0, i)) }; }); };
+  if (cityData) return Promise.resolve();
+  if (window.CIDADES) { parse(); return Promise.resolve(); }
+  if (!cityP) cityP = new Promise((ok, no) => { const s = mk('script', { src: 'cidades.js' }); s.onload = () => { parse(); ok(); }; s.onerror = no; document.head.appendChild(s); });
+  return cityP;
+}
+function setupCity() {
+  const inp = $('#city-in'), list = $('#city-list'), blk = $('#city-block');
+  let items = [], act = -1, valid = '';
+  const label = c => c.n + ' - ' + c.uf;
+  const commit = c => { const v = vals(); v.city = c.n; v.cityLabel = label(c); valid = label(c); inp.value = valid; close(); save(); sched(); };
+  const close = () => { list.hidden = true; act = -1; inp.setAttribute('aria-expanded', 'false'); };
+  const render = () => {
+    list.innerHTML = '';
+    items.forEach((c, i) => { const li = mk('li', { role: 'option', id: 'cty' + i, 'aria-selected': String(i === act) }); li.textContent = label(c); li.addEventListener('mousedown', e => { e.preventDefault(); commit(c); }); list.appendChild(li); });
+    list.hidden = !items.length; inp.setAttribute('aria-expanded', String(!!items.length));
+  };
+  const search = async () => {
+    await loadCities().catch(() => {});
+    if (!Array.isArray(cityData)) return;
+    const q = norm(inp.value.replace(/\s*-\s*[a-z]{2}\s*$/i, '').trim()), ufm = inp.value.match(/-\s*([a-z]{2})\s*$/i), uf = ufm ? ufm[1].toUpperCase() : '';
+    if (!q) { items = []; render(); return; }
+    const e = [], a = [], b = [];
+    for (const c of cityData) { if (uf && c.uf !== uf) continue; if (c.k === q) e.push(c); else if (c.k.startsWith(q)) a.push(c); else if (c.k.includes(q)) b.push(c); }
+    items = e.concat(a, b).slice(0, 8); act = items.length ? 0 : -1; render();
+  };
+  inp.addEventListener('input', search);
+  inp.addEventListener('focus', () => { inp.select(); loadCities().catch(() => {}); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); act = (act + 1) % items.length; render(); }
+    else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); act = (act - 1 + items.length) % items.length; render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (items[act]) commit(items[act]); }
+    else if (e.key === 'Escape') { close(); inp.value = valid; }
+  });
+  inp.addEventListener('blur', () => { setTimeout(() => { close(); inp.value = valid; }, 120); });
+  return {
+    show() { const pix = S.type === 'pix'; blk.hidden = !pix; if (!pix) return; const v = vals(); if (!v.city || !v.cityLabel) { v.city = 'São Paulo'; v.cityLabel = 'São Paulo - SP'; } valid = v.cityLabel; inp.value = valid; }
+  };
+}
+let cityUI = null;
 
 /* ---------- QR ---------- */
 let cur = null; /* { text, note, m:{n,get}, err } */
@@ -364,7 +409,7 @@ function centerBox(n) {
   return { c0: Math.floor((n - k) / 2), k };
 }
 function rrp(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-const eyeR = () => S.eyes === 'circle' ? [3.5, 2.5, 1.5] : [0, 0, 0];
+const eyeR = () => S.eyes === 'circle' ? [2, 1.2, 1] : [0, 0, 0];
 
 function paint(ctx, m, cell, qz, fg, bg) {
   const n = m.n, total = n + 2 * qz, cb = centerBox(n);
@@ -381,8 +426,8 @@ function paint(ctx, m, cell, qz, fg, bg) {
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
     if (!m.get(r, c) || isEye(n, r, c) || inCenter(r, c)) continue;
     const x = (c + qz) * cell, y = (r + qz) * cell;
-    if (S.shape === 'dot') { ctx.moveTo(x + cell * 0.5 + cell * 0.47, y + cell * 0.5); ctx.arc(x + cell * 0.5, y + cell * 0.5, cell * 0.47, 0, Math.PI * 2); }
-    else if (S.shape === 'round') rrp(ctx, x + cell * 0.04, y + cell * 0.04, cell * 0.92, cell * 0.92, cell * 0.32);
+    if (S.shape === 'dot') { ctx.moveTo(x + cell, y + cell * 0.5); ctx.arc(x + cell * 0.5, y + cell * 0.5, cell * 0.5, 0, Math.PI * 2); }
+    else if (S.shape === 'round') rrp(ctx, x, y, cell, cell, cell * 0.3);
     else ctx.rect(x, y, cell, cell);
   }
   ctx.fill();
@@ -462,8 +507,8 @@ function svgText() {
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
       if (!m.get(r, c) || isEye(n, r, c) || inC(r, c)) continue;
       const x = c + q, y = r + q;
-      if (S.shape === 'dot') d += 'M' + f(x + 0.5 + 0.47) + ' ' + f(y + 0.5) + 'a0.47 0.47 0 1 0 -0.94 0a0.47 0.47 0 1 0 0.94 0z';
-      else if (S.shape === 'round') d += rr(x + 0.04, y + 0.04, 0.92, 0.92, 0.32);
+      if (S.shape === 'dot') d += 'M' + f(x + 1) + ' ' + f(y + 0.5) + 'a0.5 0.5 0 1 0 -1 0a0.5 0.5 0 1 0 1 0z';
+      else if (S.shape === 'round') d += rr(x, y, 1, 1, 0.3);
       else d += 'M' + x + ' ' + y + 'h1v1h-1z';
     }
     const [R1, R2, R3] = eyeR(); let e = '';
@@ -592,6 +637,7 @@ load();
 const h = (location.hash || '').replace('#', '');
 if (BYID[h]) S.type = h;
 buildStatic();
+cityUI = setupCity();
 fixCaps(document);
 setScale();
 window.addEventListener('resize', () => { setScale(); });
